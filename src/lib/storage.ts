@@ -66,33 +66,57 @@ export interface SiteSettings {
   };
 }
 
-// Ensure data directory exists
+const memoryCache = new Map<string, any>();
+
+// Ensure data directory exists if disk is writable
 function ensureDataDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+  } catch {
+    // Read-only filesystem
   }
 }
 
 function readJsonFile<T>(filename: string, defaultData: T): T {
-  ensureDataDir();
+  if (memoryCache.has(filename)) {
+    return memoryCache.get(filename) as T;
+  }
+
   const filePath = path.join(DATA_DIR, filename);
-  if (!fs.existsSync(filePath)) {
-    fs.writeFileSync(filePath, JSON.stringify(defaultData, null, 2), 'utf-8');
-    return defaultData;
-  }
   try {
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    return JSON.parse(raw) as T;
+    if (fs.existsSync(filePath)) {
+      const raw = fs.readFileSync(filePath, 'utf-8');
+      const parsed = JSON.parse(raw) as T;
+      memoryCache.set(filename, parsed);
+      return parsed;
+    }
   } catch (err) {
-    console.error(`Error reading ${filename}:`, err);
-    return defaultData;
+    console.warn(`Could not read ${filename} from disk:`, err);
   }
+
+  // Attempt to write initial file if writable
+  try {
+    ensureDataDir();
+    fs.writeFileSync(filePath, JSON.stringify(defaultData, null, 2), 'utf-8');
+  } catch {
+    // Read-only filesystem
+  }
+
+  memoryCache.set(filename, defaultData);
+  return defaultData;
 }
 
 function writeJsonFile<T>(filename: string, data: T): void {
-  ensureDataDir();
-  const filePath = path.join(DATA_DIR, filename);
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+  memoryCache.set(filename, data);
+  try {
+    ensureDataDir();
+    const filePath = path.join(DATA_DIR, filename);
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (err) {
+    console.warn(`Could not write ${filename} to disk (read-only filesystem mode):`, err);
+  }
 }
 
 // 1. LEADS

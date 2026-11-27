@@ -1,0 +1,43 @@
+{
+  "companyName": "BHSOFT IT SOLUTION",
+  "shortName": "BHSOFT",
+  "tagline": "Architecting autonomous AI calling agents, enterprise workflow automation, high-performance websites, and scalable software ecosystems.",
+  "heroSubtitle": "We architect high-concurrency voice AI agents, end-to-end business workflow automations, and modern web applications that scale.",
+  "siteUrl": "https://bhsoft.solutions",
+  "phone": "+91 96720 01138",
+  "phoneRaw": "+919672001138",
+  "whatsappNumber": "+91 96720 01138",
+  "whatsappDisplay": "+91 96720 01138",
+  "whatsappMessage": "Hi BHSOFT IT SOLUTION, I would like to discuss a project with your team.",
+  "email": "support@bhsoft.solutions",
+  "notificationEmail": "support@bhsoft.solutions",
+  "address": {
+    "streetAddress": "Mansarovar, Jaipur, Rajasthan",
+    "addressLocality": "Jaipur",
+    "addressRegion": "Rajasthan",
+    "postalCode": "302020",
+    "addressCountry": "IN"
+  },
+  "location": "Jaipur, Rajasthan, India",
+  "openingHours": "Mo-Sa 09:00-19:00",
+  "currenciesAccepted": "INR, USD, EUR, GBP, AED",
+  "primaryCtaText": "Book Consultation",
+  "secondaryCtaText": "Explore Turnkey Blueprints",
+  "banner": {
+    "enabled": true,
+    "badge": "Special 2026 Offer",
+    "text": "Deploy your Autonomous AI Voice Agent or Custom Web Platform in 14 Days.",
+    "highlightText": "Autonomous AI Voice Agent",
+    "ctaText": "Claim Offer",
+    "ctaUrl": "/contact"
+  },
+  "smtp": {
+    "enabled": false,
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "secure": false,
+    "user": "",
+    "pass": "",
+    "fromEmail": "support@bhsoft.solutions"
+  }
+}

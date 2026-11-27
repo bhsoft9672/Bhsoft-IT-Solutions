@@ -10,7 +10,18 @@ import {
 // 1. POST: Login
 export async function POST(req: NextRequest) {
   try {
-    const { username, password } = await req.json();
+    let username = 'admin';
+    let password = '';
+
+    try {
+      const body = await req.json();
+      if (body) {
+        username = body.username || 'admin';
+        password = body.password || '';
+      }
+    } catch {
+      // Body may not be valid JSON
+    }
 
     if (!password) {
       return NextResponse.json({ error: 'Password is required' }, { status: 400 });
@@ -30,31 +41,42 @@ export async function POST(req: NextRequest) {
     });
 
     // Set HTTP-only cookie for web safety
-    response.cookies.set('bhsoft_admin_session', sessionToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60,
-      path: '/',
-    });
+    try {
+      response.cookies.set('bhsoft_admin_session', sessionToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 7 * 24 * 60 * 60,
+        path: '/',
+      });
+    } catch (cookieErr) {
+      console.warn('Could not set admin cookie:', cookieErr);
+    }
 
     return response;
-  } catch (err) {
+  } catch (err: any) {
     console.error('Admin login error:', err);
-    return NextResponse.json({ error: 'Login process failed' }, { status: 500 });
+    return NextResponse.json({ 
+      error: 'Login process failed',
+      details: err?.message || String(err)
+    }, { status: 500 });
   }
 }
 
 // 2. GET: Verify active session
 export async function GET(req: NextRequest) {
-  const token = req.headers.get('authorization')?.replace('Bearer ', '') || req.cookies.get('bhsoft_admin_session')?.value || '';
-  const isValid = verifyAdminSession(token);
+  try {
+    const token = req.headers.get('authorization')?.replace('Bearer ', '') || req.cookies.get('bhsoft_admin_session')?.value || '';
+    const isValid = verifyAdminSession(token);
 
-  if (!isValid) {
+    if (!isValid) {
+      return NextResponse.json({ authenticated: false }, { status: 401 });
+    }
+
+    return NextResponse.json({ authenticated: true, username: 'admin' });
+  } catch (err) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }
-
-  return NextResponse.json({ authenticated: true, username: 'admin' });
 }
 
 // 3. PUT: Change Password
@@ -78,19 +100,23 @@ export async function PUT(req: NextRequest) {
     updateAdminCredentials(newPassword, newUsername);
     return NextResponse.json({ success: true, message: 'Admin credentials updated successfully' });
   } catch (err) {
-    console.error('Error updating admin credentials:', err);
+    console.error('Password change error:', err);
     return NextResponse.json({ error: 'Failed to update credentials' }, { status: 500 });
   }
 }
 
 // 4. DELETE: Logout
 export async function DELETE(req: NextRequest) {
-  const token = req.headers.get('authorization')?.replace('Bearer ', '') || req.cookies.get('bhsoft_admin_session')?.value || '';
-  if (token) {
-    removeAdminSession(token);
-  }
+  try {
+    const token = req.headers.get('authorization')?.replace('Bearer ', '') || req.cookies.get('bhsoft_admin_session')?.value || '';
+    if (token) {
+      removeAdminSession(token);
+    }
 
-  const response = NextResponse.json({ success: true, message: 'Logged out' });
-  response.cookies.delete('bhsoft_admin_session');
-  return response;
+    const response = NextResponse.json({ success: true, message: 'Logged out successfully' });
+    response.cookies.delete('bhsoft_admin_session');
+    return response;
+  } catch (err) {
+    return NextResponse.json({ success: true });
+  }
 }
