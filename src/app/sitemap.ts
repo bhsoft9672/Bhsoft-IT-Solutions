@@ -1,10 +1,13 @@
 import { MetadataRoute } from 'next';
-import { SERVICES_DATA, PROJECTS_DATA, BLOG_POSTS_DATA } from '@/data/siteData';
+import { SERVICES_DATA } from '@/data/siteData';
+import { getProjects, getBlogs } from '@/lib/storage';
 import { SITE_CONFIG } from '@/data/siteConfig';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.siteUrl;
   const currentDate = new Date().toISOString();
+  const projects = getProjects();
+  const blogs = getBlogs();
 
   // Primary Static Routes
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -67,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic Project Case Study Routes
-  const projectRoutes: MetadataRoute.Sitemap = PROJECTS_DATA.map((project) => ({
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: currentDate,
     changeFrequency: 'monthly',
@@ -75,7 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic Blog Post Routes
-  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS_DATA.map((post) => ({
+  const blogRoutes: MetadataRoute.Sitemap = blogs.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: currentDate,
     changeFrequency: 'weekly',

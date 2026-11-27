@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import WhatsAppFloating from '@/components/WhatsAppFloating';
-import CustomCursor from '@/components/CustomCursor';
-import LoadingScreen from '@/components/LoadingScreen';
+import PublicShell from '@/components/PublicShell';
 import JsonLd from '@/components/JsonLd';
 import { SITE_CONFIG } from '@/data/siteConfig';
 
@@ -115,12 +111,7 @@ export default function RootLayout({
       </head>
       <body className="bg-[#f8fafc] text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
         <JsonLd type="global" />
-        <LoadingScreen />
-        <CustomCursor />
-        <Navbar />
-        {children}
-        <Footer />
-        <WhatsAppFloating />
+        <PublicShell>{children}</PublicShell>
       </body>
     </html>
   );

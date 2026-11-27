@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { BLOG_POSTS_DATA, BlogPostItem } from '@/data/blogData';
+import { getBlogs } from '@/lib/storage';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { 
   Clock, 
@@ -22,14 +23,16 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return BLOG_POSTS_DATA.map((post) => ({
+  const blogs = getBlogs();
+  return blogs.map((post) => ({
     slug: post.slug,
   }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS_DATA.find((p) => p.slug === slug);
+  const allBlogs = getBlogs();
+  const post = allBlogs.find((p) => p.slug === slug) || BLOG_POSTS_DATA.find((p) => p.slug === slug);
 
   if (!post) {
     return {
@@ -73,13 +76,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = BLOG_POSTS_DATA.find((p) => p.slug === slug);
+  const allBlogs = getBlogs();
+  const post = allBlogs.find((p) => p.slug === slug) || BLOG_POSTS_DATA.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();
   }
 
-  const relatedPosts = BLOG_POSTS_DATA.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const relatedPosts = allBlogs.filter((p) => p.slug !== post.slug).slice(0, 3);
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi BHSOFT, I read your article "${post.title}" and want to discuss this implementation.`)}`;
 
   return (

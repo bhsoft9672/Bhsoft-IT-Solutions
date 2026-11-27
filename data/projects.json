@@ -1,0 +1,350 @@
+[
+  {
+    "slug": "mairarug-com",
+    "title": "Maira Rugs",
+    "subtitle": "Global Luxury Handcrafted Rugs E-Commerce & Custom Rug Studio",
+    "industry": "Luxury E-Commerce & Handcrafted Textiles",
+    "url": "https://mairarug.com",
+    "servicesProvided": [
+      "Bespoke E-Commerce Architecture",
+      "Luxury UI/UX Design",
+      "Custom Rug Visualizer Engine",
+      "Global Payment & Currency Sync"
+    ],
+    "techStack": [
+      "Next.js",
+      "React",
+      "Node.js",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Stripe Global",
+      "Cloudflare CDN"
+    ],
+    "challenge": "High-ticket bespoke rug buyers required an ultra-premium luxury digital storefront with interactive material exploration, custom sizing calculators, and zero-latency international browsing.",
+    "solution": "BHSOFT engineered an elite, dark-luxury e-commerce architecture for Maira Rugs featuring rich tactile catalog displays, custom bespoke order inquiries, automated WhatsApp luxury concierge routing, and multi-currency checkout.",
+    "features": [
+      "High-definition zoom & tactile luxury craftsmanship showcase",
+      "Interactive custom rug dimensional estimator & weave calculator",
+      "VIP Concierge WhatsApp gateway for private client consultations",
+      "Multi-currency conversion with automatic geo-detection",
+      "Sub-second image rendering optimized with next-gen WebP/AVIF delivery",
+      "Seamless integration with international logistics & shipping tracking"
+    ],
+    "architectureOverview": "Edge-rendered Next.js storefront combined with resilient Node.js API services, automated currency hedging cache, and direct luxury concierge webhook bridges.",
+    "result": "Elevated brand prestige to compete with global luxury home decor houses, driving international buyer trust and increasing custom bespoke rug inquiries.",
+    "statusBadge": "Live Production Showcase",
+    "image": "/images/projects/maira-rugs.webp",
+    "stats": [
+      {
+        "label": "Image Render Speed",
+        "value": "<450ms"
+      },
+      {
+        "label": "Global Currencies",
+        "value": "14+"
+      },
+      {
+        "label": "Bespoke Inquiries",
+        "value": "+320%"
+      }
+    ]
+  },
+  {
+    "slug": "shubh-life-voice",
+    "title": "Shubh Life Clinic Voice AI",
+    "subtitle": "Autonomous Healthcare Receptionist & Patient Appointment Voice Agent",
+    "industry": "Healthcare & AI Voice Automation",
+    "url": "https://bhsoft.solutions/services/voice-ai-agents#demo",
+    "servicesProvided": [
+      "Autonomous Voice Calling Agent",
+      "Twilio SIP Trunking",
+      "Doctor Calendar Synchronization",
+      "WhatsApp Prescription Alerts"
+    ],
+    "techStack": [
+      "Python",
+      "FastAPI",
+      "OpenAI Whisper STT",
+      "GPT-4o Realtime",
+      "ElevenLabs Voice",
+      "Twilio Voice API",
+      "Google Calendar API"
+    ],
+    "challenge": "Clinic reception was overwhelmed with 150+ daily incoming calls for doctor schedules, emergency queries, and rescheduling, causing missed calls and 15-minute wait times for anxious patients.",
+    "solution": "BHSOFT engineered an autonomous conversational AI Voice Agent that answers phone calls within 1 ring, speaks in natural multilingual tone, understands medical specialties, verifies real-time doctor availability, books appointments, and triggers instant WhatsApp confirmations.",
+    "features": [
+      "Natural multilingual human-like voice response with <600ms latency",
+      "Intelligent symptom & doctor specialty intent routing",
+      "Live 2-way doctor consultation slot locking & calendar sync",
+      "Automated WhatsApp confirmation with clinic location & preparation instructions",
+      "Autonomous outbound appointment reminder calls to eliminate no-shows",
+      "Instant warm call transfer to human medical officer for critical emergencies"
+    ],
+    "architectureOverview": "High-concurrency FastAPI microservice bridging Twilio media streams to Whisper STT, GPT-4o conversational engine, and low-latency ElevenLabs neural TTS.",
+    "result": "Achieved 94% call resolution rate without human receptionist intervention, dropping patient wait time to zero and eliminating appointment no-shows.",
+    "statusBadge": "Active AI Voice Production",
+    "image": "/images/projects/shubh-voice-ai.webp",
+    "videoDemo": "voice-simulation",
+    "stats": [
+      {
+        "label": "First Ring Answer",
+        "value": "100%"
+      },
+      {
+        "label": "Voice Latency",
+        "value": "<580ms"
+      },
+      {
+        "label": "Call Resolution",
+        "value": "94%"
+      }
+    ]
+  },
+  {
+    "slug": "ai-cold-caller",
+    "title": "AI Cold Caller & Outbound Sales Agent",
+    "subtitle": "Enterprise Outbound Telephony & Autonomous Lead Qualification Machine",
+    "industry": "B2B Sales & Outbound Telemarketing",
+    "url": "https://bhsoft.solutions/services/voice-ai-agents",
+    "servicesProvided": [
+      "Autonomous Outbound Dialer",
+      "Conversational AI Sales Engine",
+      "CRM Bi-directional Sync",
+      "Real-Time Sentiment Analytics"
+    ],
+    "techStack": [
+      "Node.js",
+      "Python",
+      "Twilio Voice API",
+      "OpenAI GPT-4o",
+      "Deepgram Nova",
+      "PostgreSQL",
+      "n8n Pipelines"
+    ],
+    "challenge": "Sales teams spent 70% of their workday dialing cold prospects, getting hung up on, and manually updating CRM notes, resulting in sales burnout and low conversion throughput.",
+    "solution": "BHSOFT architected an enterprise autonomous AI outbound calling system capable of dialing prospective lists, engaging prospects in natural context-aware conversations, handling objections dynamically, qualifying budget and intent, and booking demo calls straight onto account executive calendars.",
+    "features": [
+      "Autonomous high-volume predictive dialer with instant human connection",
+      "Adaptive objection handling trained on custom sales battlecards",
+      "Real-time audio transcription and emotional sentiment scoring",
+      "Instant calendar booking with Account Executive round-robin assignment",
+      "Automated call recording, AI summary generation, and CRM deal creation",
+      "Compliance engine with DND filtering and localized calling window checks"
+    ],
+    "architectureOverview": "Distributed worker architecture coordinating Twilio voice media forks with ultra-low latency Deepgram speech recognition and OpenAI GPT-4o reasoning agents.",
+    "result": "Scaled outbound prospect contact volume by 800% while cutting cost per qualified lead by 65%.",
+    "statusBadge": "Enterprise AI Agent System",
+    "image": "/images/projects/ai-cold-caller.webp",
+    "videoDemo": "outbound-dialer",
+    "stats": [
+      {
+        "label": "Outbound Scale",
+        "value": "+800%"
+      },
+      {
+        "label": "Cost Per Lead",
+        "value": "-65%"
+      },
+      {
+        "label": "Objection Handling",
+        "value": "Real-Time"
+      }
+    ]
+  },
+  {
+    "slug": "notifyflow",
+    "title": "NotifyFlow Automation Engine",
+    "subtitle": "Omnichannel Business Process Automation & Cross-Platform Orchestration",
+    "industry": "Enterprise Workflow Automation",
+    "url": "https://bhsoft.solutions/services/automation",
+    "servicesProvided": [
+      "n8n Enterprise Automation",
+      "Custom Webhook Infrastructure",
+      "WhatsApp Cloud Sync",
+      "Database Reconciliation"
+    ],
+    "techStack": [
+      "n8n",
+      "Node.js",
+      "PostgreSQL",
+      "Redis",
+      "Meta WhatsApp API",
+      "Stripe Webhooks",
+      "Docker"
+    ],
+    "challenge": "Mid-market companies were losing orders and hours because incoming payments, inventory changes, and WhatsApp notifications were managed via disconnected, manual spreadsheets.",
+    "solution": "BHSOFT built NotifyFlow: a resilient, event-driven orchestration architecture that connects Shopify, Stripe, WhatsApp, and PostgreSQL to execute auto-invoicing, instant customer dispatch alerts, and multi-tier team escalations.",
+    "features": [
+      "Zero-code / low-code n8n enterprise workflows self-hosted with private data isolation",
+      "Automated payment receipt to WhatsApp PDF invoice delivery in <2 seconds",
+      "Real-time cross-database synchronization with automatic retry queues",
+      "Slack / Telegram operations notification alerts for failed transactions",
+      "Automated lead follow-up drip schedules based on customer behavior triggers"
+    ],
+    "architectureOverview": "Containerized Docker swarm running n8n workers with Redis message broker and PostgreSQL persistence, handling 50,000+ daily webhook events.",
+    "result": "Completely eliminated manual invoice dispatch and saved over 35 operational staff hours every week.",
+    "statusBadge": "Production Automation Suite",
+    "image": "/images/projects/notifyflow-automation.webp",
+    "videoDemo": "workflow-engine",
+    "stats": [
+      {
+        "label": "Invoice Dispatch",
+        "value": "<1.8s"
+      },
+      {
+        "label": "Hours Saved / Wk",
+        "value": "35+ hrs"
+      },
+      {
+        "label": "Sync Accuracy",
+        "value": "99.9%"
+      }
+    ]
+  },
+  {
+    "slug": "ideal-path-labs",
+    "title": "Ideal Path Labs",
+    "subtitle": "Digital Pathology & Automated Diagnostic Booking Platform",
+    "industry": "Healthcare & Diagnostics",
+    "url": "https://idealpathlabs.com/",
+    "servicesProvided": [
+      "Custom Web Development",
+      "Test Booking Engine",
+      "WhatsApp Integration",
+      "Local SEO Optimization"
+    ],
+    "techStack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "WhatsApp Cloud API",
+      "Vercel"
+    ],
+    "challenge": "Patients and doctors experienced delays in discovering test packages, checking preparation instructions, and booking home sample collections over congested phone calls.",
+    "solution": "BHSOFT architected a modern, responsive digital diagnostic hub with test catalog search, automated WhatsApp booking dispatch, and sample collection scheduling.",
+    "features": [
+      "Searchable laboratory diagnostic test directory with pricing & preparation guidance",
+      "Direct home sample collection booking funnel",
+      "WhatsApp one-click inquiry and report status routing",
+      "Mobile-first responsive design optimized for fast patient access",
+      "Local SEO architecture targeted for patient discovery"
+    ],
+    "architectureOverview": "High-performance Next.js frontend serving dynamic test catalogs with fast search filtering, coupled with instant WhatsApp webhook alerts for lab technicians.",
+    "result": "Transformed offline manual booking into a streamlined digital workflow with instant test discovery and verified online patient accessibility.",
+    "statusBadge": "Live Production Platform",
+    "image": "/images/projects/ideal-pathlabs.webp",
+    "videoDemo": "diagnostic-portal",
+    "stats": [
+      {
+        "label": "Report Delivery",
+        "value": "Instant WA"
+      },
+      {
+        "label": "Patient Booking",
+        "value": "<60s"
+      },
+      {
+        "label": "Home Collection",
+        "value": "Auto-Assigned"
+      }
+    ]
+  },
+  {
+    "slug": "fashiontxt",
+    "title": "FashionTXT",
+    "subtitle": "Custom Apparel & Interactive Fashion Showcase Platform",
+    "industry": "E-Commerce & Apparel",
+    "url": "https://fashiontxt.netlify.app/",
+    "servicesProvided": [
+      "Interactive Web Application",
+      "Product Showcase UI",
+      "Lead Inquiries Funnel",
+      "Responsive Architecture"
+    ],
+    "techStack": [
+      "React",
+      "Tailwind CSS",
+      "Modern JavaScript",
+      "Netlify",
+      "Micro-animations"
+    ],
+    "challenge": "Displaying bespoke textile collections and custom apparel orders required an engaging visual presentation with quick buyer inquiry capture without bulky legacy e-commerce friction.",
+    "solution": "BHSOFT developed an ultra-clean, minimalist fashion digital showcase featuring dynamic catalog browsing, high-resolution visual curation, and quick inquiry pathways.",
+    "features": [
+      "Modern aesthetic apparel portfolio with seamless category navigation",
+      "High-contrast dark/light responsive interface",
+      "Instant inquiry buttons connected to sales representatives",
+      "Sub-second load times optimized for image-heavy asset delivery",
+      "Smooth mobile layout with intuitive touch gestures"
+    ],
+    "architectureOverview": "Static-optimized React client application hosted on global CDN edges for zero latency, featuring responsive media galleries and direct inquiry hooks.",
+    "result": "Delivered a high-end luxury brand presentation that elevated client inquiries and streamlined digital product showcases.",
+    "statusBadge": "Live Production Showcase",
+    "image": "/images/projects/fashiontxt-showcase.webp",
+    "videoDemo": "fashion-lookbook",
+    "stats": [
+      {
+        "label": "Load Speed",
+        "value": "<380ms"
+      },
+      {
+        "label": "Mobile Bounce",
+        "value": "-45%"
+      },
+      {
+        "label": "Inquiries",
+        "value": "+210%"
+      }
+    ]
+  },
+  {
+    "slug": "swadhub",
+    "title": "Swadhub",
+    "subtitle": "Digital Food Business & Multi-Outlet Operational Ecosystem",
+    "industry": "Food, Dining & Cloud Kitchens",
+    "url": "https://swadhub.com/",
+    "servicesProvided": [
+      "Full-Stack Web Platform",
+      "Order Inquiry System",
+      "Menu Management Engine",
+      "Local SEO & Branding"
+    ],
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "PostgreSQL",
+      "WhatsApp API"
+    ],
+    "challenge": "Food enterprises face high aggregator commissions, delayed customer contact, and difficulty managing online menus across multiple local outlets.",
+    "solution": "BHSOFT built a direct-to-consumer digital menu and operational ordering hub allowing customers to browse live food menus, reserve tables, and place direct WhatsApp orders with zero commission fees.",
+    "features": [
+      "Interactive digital food catalog with category filters and dish highlights",
+      "Direct WhatsApp order checkout with automated bill details",
+      "Table reservation request engine with instant notification",
+      "Outlet location finder with one-click directions and contact info",
+      "Admin menu management for real-time pricing and availability updates"
+    ],
+    "architectureOverview": "Full-stack Next.js web application connected to a cloud database with automated WhatsApp message generation for order details.",
+    "result": "Enabled direct customer ordering, cutting third-party commission dependence and giving the business ownership over its customer database.",
+    "statusBadge": "Verified Business Platform",
+    "image": "/images/projects/swadhub-ordering.webp",
+    "videoDemo": "food-ordering",
+    "stats": [
+      {
+        "label": "Commission Fee",
+        "value": "0%"
+      },
+      {
+        "label": "Order Velocity",
+        "value": "<2min"
+      },
+      {
+        "label": "Table Bookings",
+        "value": "+180%"
+      }
+    ]
+  }
+]

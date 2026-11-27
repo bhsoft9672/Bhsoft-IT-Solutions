@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BLOG_CATEGORIES, BLOG_POSTS_DATA, BlogPostItem } from '@/data/blogData';
 import { 
@@ -20,8 +20,20 @@ import { SITE_CONFIG } from '@/data/siteConfig';
 export default function BlogListingPage() {
   const [selectedCategory, setSelectedCategory] = useState('All Articles');
   const [searchQuery, setSearchQuery] = useState('');
+  const [posts, setPosts] = useState<BlogPostItem[]>(BLOG_POSTS_DATA);
 
-  const filteredPosts = BLOG_POSTS_DATA.filter((post) => {
+  useEffect(() => {
+    fetch('/api/admin/blogs')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.blogs && Array.isArray(data.blogs)) {
+          setPosts(data.blogs);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const filteredPosts = posts.filter((post) => {
     const matchesCategory = selectedCategory === 'All Articles' || post.category === selectedCategory;
     const matchesSearch = 
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -30,7 +42,7 @@ export default function BlogListingPage() {
     return matchesCategory && matchesSearch;
   });
 
-  const featuredPost = BLOG_POSTS_DATA.find((p) => p.featured) || BLOG_POSTS_DATA[0];
+  const featuredPost = posts.find((p) => p.featured) || posts[0];
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hi BHSOFT, I read your engineering blog and want to consult on our project.')}`;
 
   return (

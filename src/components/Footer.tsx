@@ -2,12 +2,24 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Mail, Phone, MapPin, MessageSquare, ShieldCheck, Heart } from 'lucide-react';
+import { ArrowUpRight, Mail, Phone, MapPin, MessageSquare, ShieldCheck, Heart, Lock } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { SERVICES_DATA } from '@/data/siteData';
+import { useSiteSettings } from '@/context/SiteSettingsContext';
 
 export default function Footer() {
-  const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(SITE_CONFIG.whatsappMessage)}`;
+  const { settings } = useSiteSettings();
+
+  const phone = settings?.phone || SITE_CONFIG.phone;
+  const phoneRaw = settings?.phoneRaw || SITE_CONFIG.phoneRaw;
+  const email = settings?.email || SITE_CONFIG.email;
+  const whatsappNumber = settings?.whatsappNumber || SITE_CONFIG.whatsappNumber;
+  const companyName = settings?.companyName || SITE_CONFIG.companyName;
+  const location = settings?.location || SITE_CONFIG.location;
+
+  const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+    settings?.whatsappMessage || SITE_CONFIG.whatsappMessage
+  )}`;
 
   return (
     <footer className="relative bg-white border-t border-slate-200/90 pt-16 pb-12 overflow-hidden">
@@ -24,7 +36,7 @@ export default function Footer() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={SITE_CONFIG.logoImage}
-                  alt="BHSOFT Logo"
+                  alt={`${companyName} Logo`}
                   width={44}
                   height={44}
                   loading="lazy"
@@ -41,7 +53,8 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm font-normal">
-              Architecting autonomous AI calling agents, enterprise workflow automation, high-performance websites, and scalable software ecosystems designed to save operations time and maximize business growth.
+              {settings?.tagline ||
+                'Architecting autonomous AI calling agents, enterprise workflow automation, high-performance websites, and scalable software ecosystems designed to save operations time and maximize business growth.'}
             </p>
 
             <div className="pt-2 flex items-center gap-3">
@@ -135,18 +148,18 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-slate-600">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                <span>{SITE_CONFIG.location}</span>
+                <span>{location}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-blue-600 shrink-0" />
-                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-blue-600 transition-colors font-medium">
-                  {SITE_CONFIG.email}
+                <a href={`mailto:${email}`} className="hover:text-blue-600 transition-colors font-medium">
+                  {email}
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-blue-600 shrink-0" />
-                <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="hover:text-blue-600 transition-colors font-medium">
-                  {SITE_CONFIG.phone}
+                <a href={`tel:${phoneRaw}`} className="hover:text-blue-600 transition-colors font-medium">
+                  {phone}
                 </a>
               </li>
               <li className="pt-2 text-xs text-slate-400 font-medium">
@@ -159,13 +172,17 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>© 2026 {SITE_CONFIG.companyName}. All rights reserved.</span>
+            <span>© 2026 {companyName}. All rights reserved.</span>
             <Link href="/privacy-policy" className="hover:text-blue-600 transition-colors underline">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-blue-600 transition-colors underline">Terms</Link>
             <Link href="/sitemap.xml" className="hover:text-blue-600 transition-colors">Sitemap</Link>
+            <Link href="/admin" className="text-slate-400 hover:text-blue-600 flex items-center gap-1 font-mono transition-colors">
+              <Lock className="w-3 h-3 text-slate-400" />
+              <span>Admin Portal</span>
+            </Link>
           </div>
           <div className="flex items-center gap-6">
-            <span>Built with Next.js, Three.js & AI Systems</span>
+            <span>Built with Next.js, Three.js &amp; AI Systems</span>
             <span className="flex items-center gap-1 font-medium">
               Engineered with <Heart className="w-3 h-3 text-rose-500 fill-rose-500" /> for High-Performance
             </span>

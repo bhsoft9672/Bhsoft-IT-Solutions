@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ExternalLink, ArrowRight, ShieldCheck, ChevronRight } from 'lucide-react';
 import { PROJECTS_DATA } from '@/data/siteData';
+import { getProjects } from '@/lib/storage';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import ProjectMediaCard from '@/components/ProjectMediaCard';
 import JsonLd from '@/components/JsonLd';
@@ -78,8 +79,11 @@ export default function ProjectsPage() {
         </div>
 
         {/* Projects Listing in Light Theme */}
-        <div className="space-y-12">
-          {PROJECTS_DATA.map((proj) => (
+        {(() => {
+          const projects = getProjects();
+          return (
+            <div className="space-y-12">
+              {projects.map((proj) => (
             <div
               key={proj.slug}
               className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-md hover:border-blue-400 hover:shadow-xl transition-all grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
@@ -184,6 +188,8 @@ export default function ProjectsPage() {
             </div>
           ))}
         </div>
+          );
+        })()}
       </div>
     </main>
   );

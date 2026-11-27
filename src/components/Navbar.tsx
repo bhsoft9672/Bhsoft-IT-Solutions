@@ -6,8 +6,10 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { SERVICES_DATA } from '@/data/siteData';
 import { SITE_CONFIG } from '@/data/siteConfig';
+import { useSiteSettings } from '@/context/SiteSettingsContext';
 
 export default function Navbar() {
+  const { settings } = useSiteSettings();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
@@ -31,6 +33,9 @@ export default function Navbar() {
     { name: 'Contact', href: '/contact' },
   ];
 
+  const brandName = settings?.shortName || SITE_CONFIG.shortName;
+  const primaryCta = settings?.primaryCtaText || SITE_CONFIG.primaryCtaText;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
@@ -47,7 +52,7 @@ export default function Navbar() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={SITE_CONFIG.logoImage}
-                alt="BHSOFT IT SOLUTION Logo"
+                alt={`${brandName} Logo`}
                 width={44}
                 height={44}
                 className="w-full h-full object-cover"
@@ -55,16 +60,21 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className="text-lg font-black tracking-tight text-slate-900 flex items-center gap-1.5">
-                BHSOFT <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">IT SOLUTION</span>
+                {brandName.replace(' IT SOLUTION', '')}{' '}
+                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                  IT SOLUTION
+                </span>
               </span>
-              <span className="text-[9px] text-slate-500 font-mono tracking-wider uppercase font-semibold">SOFTWARE • WEBSITES • AUTOMATION</span>
+              <span className="text-[9px] text-slate-500 font-mono tracking-wider uppercase font-semibold">
+                SOFTWARE • WEBSITES • AUTOMATION
+              </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-7">
             {/* Services Dropdown */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setServicesDropdown(true)}
               onMouseLeave={() => setServicesDropdown(false)}
@@ -74,7 +84,11 @@ export default function Navbar() {
                 aria-expanded={servicesDropdown}
               >
                 Services
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesDropdown ? 'rotate-180 text-blue-600' : ''}`} />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    servicesDropdown ? 'rotate-180 text-blue-600' : ''
+                  }`}
+                />
               </button>
 
               {servicesDropdown && (
@@ -135,7 +149,7 @@ export default function Navbar() {
               className="relative inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold tracking-wide uppercase text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 rounded-xl shadow-[0_4px_16px_rgba(37,99,235,0.3)] hover:shadow-[0_6px_22px_rgba(37,99,235,0.45)] hover:scale-105 active:scale-95 transition-all group overflow-hidden"
             >
               <span className="relative z-10 flex items-center gap-1.5">
-                Book Consultation
+                {primaryCta}
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </span>
             </Link>
@@ -199,7 +213,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white bg-blue-600 rounded-xl hover:bg-blue-700 transition-colors shadow-md"
             >
-              Book Free Consultation →
+              {primaryCta} →
             </Link>
           </div>
         )}
