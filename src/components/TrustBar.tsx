@@ -10,27 +10,28 @@ import {
   Users, 
   Network, 
   Database,
-  Cpu
+  Cpu,
+  Handshake
 } from 'lucide-react';
 
 const BADGES = [
-  { name: 'AI CALLING AGENTS', icon: Bot },
-  { name: 'BUSINESS AUTOMATION', icon: Workflow },
   { name: 'WEB DEVELOPMENT', icon: Globe },
-  { name: 'MOBILE APPS', icon: Smartphone },
+  { name: 'FULL-STACK APPS', icon: Database },
+  { name: 'E-COMMERCE ENGINES', icon: Smartphone },
+  { name: 'AI AGENTS & CHATBOTS', icon: Bot },
+  { name: 'WORKFLOW AUTOMATION', icon: Workflow },
+  { name: 'N8N PIPELINES', icon: Cpu },
+  { name: 'API INTEGRATIONS', icon: Network },
+  { name: 'WHITE-LABEL AGENCY PARTNER', icon: Handshake },
   { name: 'CLOUD & DEVOPS', icon: Cloud },
-  { name: 'CRM SYSTEMS', icon: Users },
-  { name: 'API INTEGRATION', icon: Network },
-  { name: 'DATABASE ARCHITECTURE', icon: Database },
-  { name: 'SPEECH & TELEPHONY APIS', icon: Cpu },
 ];
 
 export default function TrustBar() {
   return (
-    <div className="relative py-7 bg-white/70 backdrop-blur-md border-y border-slate-200/80 overflow-hidden shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 mb-3.5 text-center">
-        <span className="text-xs font-mono tracking-widest uppercase text-slate-500 font-bold">
-          TECHNOLOGY THAT TURNS BUSINESS PROBLEMS INTO DIGITAL SOLUTIONS
+    <div className="relative py-8 bg-[#0D1424]/60 backdrop-blur-xl border-y border-white/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 mb-4 text-center">
+        <span className="text-[11px] font-mono tracking-widest uppercase text-slate-400 font-bold">
+          DIGITAL INNOVATION • INTELLIGENT AUTOMATION • REAL GROWTH
         </span>
       </div>
 
@@ -42,9 +43,9 @@ export default function TrustBar() {
             return (
               <div
                 key={idx}
-                className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-50/80 border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-colors whitespace-nowrap shadow-xs"
+                className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-900/80 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors whitespace-nowrap shadow-xs"
               >
-                <Icon className="w-4 h-4 text-blue-600" />
+                <Icon className="w-4 h-4 text-cyan-400" />
                 <span className="text-xs font-mono font-bold tracking-wider">{badge.name}</span>
               </div>
             );

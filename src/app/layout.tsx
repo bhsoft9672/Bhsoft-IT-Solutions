@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from 'next';
+import { Space_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
 import PublicShell from '@/components/PublicShell';
 import JsonLd from '@/components/JsonLd';
 import { SITE_CONFIG } from '@/data/siteConfig';
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
-  themeColor: '#2563eb',
+  themeColor: '#070B14',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -99,7 +112,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light scroll-smooth">
+    <html lang="en" className={`dark scroll-smooth ${spaceGrotesk.variable} ${inter.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
@@ -109,7 +122,7 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
       </head>
-      <body className="bg-[#f8fafc] text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+      <body className="bg-[#070B14] text-white antialiased selection:bg-cyan-400 selection:text-slate-950 font-sans">
         <JsonLd type="global" />
         <PublicShell>{children}</PublicShell>
       </body>

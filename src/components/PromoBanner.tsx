@@ -34,26 +34,26 @@ export default function PromoBanner() {
   const isExternal = ctaUrl.startsWith('http') || ctaUrl.startsWith('https://wa.me');
 
   return (
-    <div className="relative bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white py-2.5 px-4 text-xs font-medium border-b border-blue-600/40 z-50 shadow-md">
+    <div className="relative bg-gradient-to-r from-slate-950 via-[#0D1424] to-slate-950 text-white py-2.5 px-4 text-xs font-medium border-b border-cyan-500/20 z-50 shadow-lg">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Left / Center content */}
         <div className="flex-1 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center sm:text-left">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 text-white font-mono text-[10px] font-bold uppercase tracking-wider shadow-xs backdrop-blur-xs">
-            <Sparkles className="w-3 h-3 text-yellow-300 animate-pulse" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 font-mono text-[10px] font-bold uppercase tracking-wider shadow-xs backdrop-blur-xs">
+            <Sparkles className="w-3 h-3 text-cyan-400 animate-pulse" />
             {badgeText}
           </span>
           <span className="text-white/95 font-semibold">
             {highlight && mainText.includes(highlight) ? (
               <>
                 {mainText.split(highlight)[0]}
-                <strong className="text-yellow-300 font-bold">{highlight}</strong>
+                <strong className="text-cyan-400 font-bold">{highlight}</strong>
                 {mainText.split(highlight)[1]}
               </>
             ) : (
               mainText
             )}
           </span>
-          <span className="hidden md:inline text-white/80">
+          <span className="hidden md:inline text-slate-400">
             • Free Technical Architecture Blueprint &amp; Consultation included.
           </span>
         </div>
@@ -65,7 +65,7 @@ export default function PromoBanner() {
               href={ctaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-blue-800 font-bold text-[11px] hover:bg-yellow-300 hover:text-slate-950 transition-all shadow-xs hover:scale-105 active:scale-95"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cyan-500 text-slate-950 font-bold text-[11px] hover:bg-cyan-400 transition-all shadow-xs hover:scale-105 active:scale-95 font-mono"
             >
               <span>{ctaText}</span>
               <ArrowRight className="w-3 h-3" />
@@ -73,7 +73,7 @@ export default function PromoBanner() {
           ) : (
             <Link
               href={ctaUrl}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-blue-800 font-bold text-[11px] hover:bg-yellow-300 hover:text-slate-950 transition-all shadow-xs hover:scale-105 active:scale-95"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cyan-500 text-slate-950 font-bold text-[11px] hover:bg-cyan-400 transition-all shadow-xs hover:scale-105 active:scale-95 font-mono"
             >
               <span>{ctaText}</span>
               <ArrowRight className="w-3 h-3" />
@@ -82,7 +82,7 @@ export default function PromoBanner() {
 
           <Link
             href="/contact"
-            className="inline-flex sm:hidden items-center gap-1 px-2.5 py-1 rounded-full bg-white text-blue-800 font-bold text-[11px]"
+            className="inline-flex sm:hidden items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500 text-slate-950 font-bold text-[11px]"
           >
             <span>Book Call</span>
           </Link>
@@ -90,7 +90,7 @@ export default function PromoBanner() {
           <button
             onClick={handleDismiss}
             aria-label="Dismiss banner"
-            className="p-1 rounded-full hover:bg-white/20 text-white/80 hover:text-white transition-colors"
+            className="p-1 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
