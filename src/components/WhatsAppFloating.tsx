@@ -13,6 +13,7 @@ import {
   Bot, 
   User, 
   ChevronDown, 
+  ChevronUp,
   RotateCcw,
   ShieldCheck,
   CheckCircle2
@@ -54,9 +55,17 @@ export default function WhatsAppFloating() {
   const [leadPhone, setLeadPhone] = useState('');
   const [leadName, setLeadName] = useState('');
   const [isSubmittingLead, setIsSubmittingLead] = useState(false);
+  const [showTop, setShowTop] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 420);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Auto-scroll to bottom of messages
   useEffect(() => {
@@ -159,32 +168,35 @@ export default function WhatsAppFloating() {
   const whatsappDirectUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(SITE_CONFIG.whatsappMessage)}`;
 
   return (
-    <aside aria-label="WhatsApp Assistant" className="fixed bottom-6 right-6 z-50">
-      {/* Floating Trigger Button (when closed) */}
+    <aside aria-label="WhatsApp Assistant" className="fixed bottom-[76px] md:bottom-[22px] right-[16px] md:right-[22px] z-[96] flex flex-col items-end gap-2.5">
+      {/* Back-to-Top circular white button stacked above WhatsApp FAB */}
+      {!isOpen && showTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll back to top"
+          className="w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#1F2937] hover:border-[#FF6B1A] hover:text-[#FF6B1A] flex items-center justify-center shadow-[0_4px_16px_rgba(31,41,55,0.08)] transition-all cursor-pointer mr-1.5"
+        >
+          <ChevronUp className="w-4 h-4" />
+        </button>
+      )}
+
+      {/* Floating Circular WhatsApp Trigger Button (56x56 matching Innova Bharat) */}
       {!isOpen && (
-        <div className="relative group">
+        <div className="relative group hidden md:flex items-center">
+          <div className="mr-3 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap bg-[#111827] text-white text-[12.5px] font-semibold py-1.5 px-3 rounded-[8px] shadow-lg">
+            Chat with BHSOFT AI
+          </div>
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open BHSOFT WhatsApp Chatbot"
-            className="flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#25D366] text-slate-950 font-bold text-xs shadow-[0_6px_28px_rgba(37,211,102,0.45)] hover:shadow-[0_8px_36px_rgba(37,211,102,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 border border-white/30 cursor-pointer"
+            className="relative w-[56px] h-[56px] rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white flex items-center justify-center shadow-[0_10px_26px_-8px_rgba(34,197,94,0.7)] hover:scale-[1.06] active:scale-95 transition-all duration-200 cursor-pointer"
           >
-            <div className="relative">
-              <MessageSquare className="w-5 h-5 fill-slate-950 text-slate-950" />
-              {hasUnread && (
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white animate-pulse" />
-              )}
-            </div>
-            <span className="font-extrabold tracking-wide text-slate-950">Chat with AI</span>
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-950 opacity-60"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-slate-950"></span>
-            </span>
+            <MessageSquare className="w-6 h-6 fill-white text-white" />
+            {hasUnread && (
+              <span className="absolute top-0.5 right-0.5 w-3 h-3 bg-[#FF6B1A] rounded-full border-2 border-white" />
+            )}
           </button>
-
-          {/* Hover Tooltip */}
-          <div className="absolute right-0 bottom-full mb-2 hidden group-hover:block whitespace-nowrap bg-slate-900 text-white text-[11px] font-medium py-1 px-3 rounded-lg shadow-lg">
-            24/7 AI Assistant • Ask Anything!
-          </div>
         </div>
       )}
 

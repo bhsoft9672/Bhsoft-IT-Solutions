@@ -1,72 +1,84 @@
-'use client';
-
 import React from 'react';
-import PromoBanner from '@/components/PromoBanner';
 import HeroSection from '@/components/HeroSection';
 import TrustBar from '@/components/TrustBar';
-import TrustValueSection from '@/components/TrustValueSection';
 import ServicesSection from '@/components/ServicesSection';
-import WhiteLabelSection from '@/components/WhiteLabelSection';
+import {
+  WebsiteSpotlightSection,
+  EcommerceSpotlightSection,
+  GrowthSpotlightSection,
+  CustomTechDarkSection,
+  AutomationExpertiseSection,
+  SolutionsGridSection,
+} from '@/components/SpotlightSections';
 import IndustrySolutionsSection from '@/components/IndustrySolutionsSection';
-import TrendingSolutionsSection from '@/components/TrendingSolutionsSection';
-import ProductsShowcaseSection from '@/components/ProductsShowcaseSection';
 import ProcessSection from '@/components/ProcessSection';
-import WhyBhsoftSection from '@/components/WhyBhsoftSection';
 import SelectedWorkSection from '@/components/SelectedWorkSection';
+import TechnologySection from '@/components/TechnologySection';
+import WhyBhsoftSection from '@/components/WhyBhsoftSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
+import PricingSection from '@/components/PricingSection';
 import FAQSection from '@/components/FAQSection';
-import ContactLeadForm from '@/components/ContactLeadForm';
+import AuditSection from '@/components/AuditSection';
 import FinalCtaSection from '@/components/FinalCtaSection';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#070B14] text-white selection:bg-cyan-500 selection:text-black">
-      {/* 0. Top Special Announcement Banner */}
-      <PromoBanner />
-
-      {/* 1. Full-Screen 3D Hero */}
+    <main className="min-h-screen bg-white text-[#1F2937]">
+      {/* 0. Clean Light Hero with Animated Gradient, Typewriter & Layered UI Mockups */}
       <HeroSection />
 
-      {/* 2. Trust Bar Immediately Below Hero */}
+      {/* 1 & 2. Trust Stats Strip + Dual-Row Services Marquee */}
       <TrustBar />
 
-      {/* 3. Trust & Value Proposition (Brief Section 4) */}
-      <TrustValueSection />
-
-      {/* 4. Services Section with Interactive 3D/Modal Experience (Brief Section 5) */}
+      {/* 3. Services Overview (3x2 Cards) */}
       <ServicesSection />
 
-      {/* 5. White-Label Agency Development Partnership (Brief Section 10) */}
-      <WhiteLabelSection />
+      {/* 4. Website Development Spotlight (Split + 2x4 Icon Cards) */}
+      <WebsiteSpotlightSection />
 
-      {/* 6. Industry Solutions & Domain Directory (Brief Section 6 + Attachment 2) */}
+      {/* 5. E-Commerce Spotlight (Peach Mockup Dashboard + Green Chips) */}
+      <EcommerceSpotlightSection />
+
+      {/* 6. Growth & Automation Spotlight (Checklist + Animated Dual-Line SVG Chart) */}
+      <GrowthSpotlightSection />
+
+      {/* 7. Custom Technology (Full-Bleed Dark #111827 Band + Code Block) */}
+      <CustomTechDarkSection />
+
+      {/* 8. AI & Automation Expertise (Checklist + Config Code Snippet) */}
+      <AutomationExpertiseSection />
+
+      {/* 9. Industries (4-Column Crisp White Card Grid) */}
       <IndustrySolutionsSection />
 
-      {/* 7. Trending Solutions & Turnkey Blueprints Explorer (Attachment 1) */}
-      <TrendingSolutionsSection />
+      {/* 10. Solutions (3x3 Outcome-Focused Cards) */}
+      <SolutionsGridSection />
 
-      {/* 8. Pre-Built Ready-to-Deploy Software Products */}
-      <ProductsShowcaseSection />
-
-      {/* 9. Engineering Process Timeline (Brief Section 7) */}
+      {/* 11. Process (7-Step Horizontal Timeline) */}
       <ProcessSection />
 
-      {/* 10. Why Businesses Choose BHSOFT (Brief Section 8) */}
-      <WhyBhsoftSection />
-
-      {/* 11. Selected Work & Production Platforms with Live URLs (Brief Section 9) */}
+      {/* 12. Recent Projects (Real BHSOFT Portfolio with .webp Previews) */}
       <SelectedWorkSection />
 
-      {/* 12. Verified Feedback & Client Testimonials (Brief Section 11) */}
+      {/* 13. Orbital Technology Stack + 2x3 Bento Grid */}
+      <TechnologySection />
+
+      {/* 14. Why Businesses Choose BHSOFT (3x3 Borderless Grid) */}
+      <WhyBhsoftSection />
+
+      {/* 15. Testimonials (Dashed Border Cards) */}
       <TestimonialsSection />
 
-      {/* 13. Comprehensive FAQ Section (Brief Section 12) */}
+      {/* 16. Packages (4-Column Tier Cards with Recommended Business Tier) */}
+      <PricingSection />
+
+      {/* 17. FAQ Accordion */}
       <FAQSection />
 
-      {/* 14. Lead Capture & Direct Consultation Section (Brief Section 14) */}
-      <ContactLeadForm />
+      {/* 18. Free Website & Automation Audit (Peach-to-Mint Gradient Card) */}
+      <AuditSection />
 
-      {/* 15. Final Grand Call to Action (Brief Section 13) */}
+      {/* 19. Pre-Footer Dark Final CTA Banner */}
       <FinalCtaSection />
     </main>
   );

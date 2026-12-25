@@ -1,34 +1,29 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Bot } from 'lucide-react';
+import { ArrowLeft, SearchX } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-[#030712]">
-      <div className="text-center max-w-md space-y-5">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-          <Bot className="w-8 h-8" />
+    <main className="min-h-[75vh] flex items-center justify-center p-6 bg-[#F8FAFC]">
+      <div className="text-center max-w-md space-y-5 bg-white border border-[#E5E7EB] rounded-[24px] p-10 shadow-[0_2px_4px_rgba(31,41,55,0.04),0_16px_40px_rgba(31,41,55,0.06)]">
+        <div className="w-16 h-16 mx-auto rounded-[16px] bg-[#FFF4EC] border border-[#FFE0CC] flex items-center justify-center text-[#FF6B1A]">
+          <SearchX className="w-8 h-8" />
         </div>
 
-        <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest block font-bold">
-          404 — SYSTEM NODE NOT FOUND
-        </span>
+        <span className="ib-kicker">404 — Page not found</span>
 
-        <h1 className="text-3xl font-black text-white">
-          PAGE NOT FOUND
+        <h1 className="text-[28px] font-extrabold text-[#1F2937] tracking-tight">
+          We couldn&apos;t find that page
         </h1>
 
-        <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-          The requested system route does not exist or has been relocated to an updated microservice endpoint.
+        <p className="text-[15px] text-[#64748B] leading-relaxed">
+          The page you&apos;re looking for may have moved or no longer exists. Head back home to explore our services and projects.
         </p>
 
         <div className="pt-2">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cyan-400 text-black font-extrabold text-xs uppercase tracking-wider hover:bg-cyan-300 transition-colors shadow-[0_0_20px_rgba(0,240,255,0.4)]"
-          >
+          <Link href="/" className="ib-btn-p">
             <ArrowLeft className="w-4 h-4" />
-            <span>Return to BHSOFT Hub</span>
+            <span>Back to Home</span>
           </Link>
         </div>
       </div>

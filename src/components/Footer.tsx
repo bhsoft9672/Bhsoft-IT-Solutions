@@ -1,209 +1,186 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Mail, Phone, MapPin, MessageSquare, ShieldCheck, Heart, Lock } from 'lucide-react';
+import { Phone, Mail, Globe, Lock, MapPin, CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
 
-const LinkedinIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.65 1.65 0 0 0-1.66 1.66 1.66 1.66 0 0 0 1.66 1.66 1.66 1.66 0 0 0 1.66-1.66 1.65 1.65 0 0 0-1.66-1.66Z" />
-  </svg>
-);
-
-const InstagramIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-);
-
 export default function Footer() {
   const { settings } = useSiteSettings();
+  const [subEmail, setSubEmail] = useState('');
+  const [subDone, setSubDone] = useState(false);
 
   const phone = settings?.phone || SITE_CONFIG.phone;
   const phoneRaw = settings?.phoneRaw || SITE_CONFIG.phoneRaw;
   const email = settings?.email || SITE_CONFIG.email;
-  const whatsappNumber = settings?.whatsappNumber || SITE_CONFIG.whatsappNumber;
-  const companyName = settings?.companyName || 'BHSoft';
+  const companyName = settings?.companyName || 'BHSOFT IT SOLUTION';
+  const brandShort = settings?.shortName || 'BHSOFT';
 
-  const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-    'Hi BHSoft, I would like to consult on a project.'
-  )}`;
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!subEmail.trim()) return;
+    try {
+      await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: 'Newsletter Subscriber',
+          email: subEmail.trim(),
+          phone: 'Email Signup',
+          service: 'Updates & Insights',
+          message: `Subscribed for updates via footer form: ${subEmail.trim()}`,
+          source: 'Footer Newsletter',
+        }),
+      });
+    } catch {
+      // ignore silently and confirm UI
+    }
+    setSubDone(true);
+    setSubEmail('');
+  };
 
   return (
-    <footer className="relative bg-[#070B14] border-t border-white/10 pt-20 pb-12 overflow-hidden text-slate-300">
-      {/* Subtle Ambient Glow */}
-      <div className="ambient-glow top-0 left-1/2 -translate-x-1/2 w-[700px] h-[250px] bg-cyan-600/10 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-16 border-b border-white/10">
-          
-          {/* Column 1: Brand & Slogan */}
-          <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-11 h-11 rounded-2xl overflow-hidden border-2 border-cyan-400/40 shadow-[0_0_20px_rgba(34,211,238,0.25)] bg-slate-900 flex items-center justify-center font-black text-white text-base">
-                BH
+    <footer className="bg-[#111827] text-[#A5B0C0] pt-16 sm:pt-20 pb-24 md:pb-10">
+      <div className="ib-wrap">
+        {/* 5-Column Grid (1.6fr 1fr 1fr 1fr 1.3fr) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.3fr] gap-10 pb-14 border-b border-[#1F2937]">
+          {/* Column 1: Brand + Tagline + Newsletter */}
+          <div className="space-y-4">
+            <Link href="/" className="inline-flex items-center gap-2.5 group">
+              <div className="w-10 h-10 rounded-[10px] overflow-hidden border border-[#263041] bg-[#1A2230] flex items-center justify-center shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={SITE_CONFIG.logoImage}
+                  alt={`${brandShort} Logo`}
+                  className="w-full h-full object-cover"
+                  width={40}
+                  height={40}
+                />
               </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-black tracking-tight text-white flex items-center gap-1.5 font-heading">
-                  BHSoft <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">DIGITAL</span>
+              <div className="flex flex-col leading-none">
+                <span className="text-[19px] font-extrabold tracking-tight text-[#FF6B1A]">
+                  {brandShort}
                 </span>
-                <span className="text-[9px] text-slate-400 font-mono tracking-wider uppercase font-semibold">
-                  WEB • AI AGENTS • AUTOMATION
+                <span className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#22C55E] mt-0.5">
+                  IT SOLUTIONS
                 </span>
               </div>
             </Link>
 
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm font-normal">
-              Building Digital Experiences. Automating Business Growth.
+            <p className="text-[14.5px] text-[#CBD5E1] leading-relaxed max-w-xs">
+              Transforming Ideas Into Digital Excellence — Websites, AI Agents &amp; Business Automation.
             </p>
 
-            <div className="pt-2 flex items-center gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold hover:bg-emerald-500/20 transition-colors shadow-2xs font-mono"
+            {/* Newsletter inline form */}
+            <form onSubmit={handleSubscribe} className="pt-1 flex flex-col sm:flex-row gap-2 max-w-sm">
+              <input
+                type="email"
+                required
+                value={subEmail}
+                onChange={(e) => setSubEmail(e.target.value)}
+                placeholder="Your email for updates"
+                aria-label="Email address for updates"
+                className="flex-1 min-w-0 bg-[#1A2230] text-white placeholder-[#64748B] border border-[#263041] focus:border-[#FF6B1A] rounded-[10px] px-3.5 py-2.5 text-[13.5px] outline-none transition-colors"
+              />
+              <button
+                type="submit"
+                className="bg-[#FF6B1A] hover:bg-[#E85A0C] text-white font-semibold text-[13.5px] px-4 py-2.5 rounded-[10px] transition-colors shrink-0 cursor-pointer"
               >
-                <MessageSquare className="w-3.5 h-3.5" />
-                WhatsApp BHSoft
-              </a>
-              <span className="text-xs text-slate-400 flex items-center gap-1 font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Enterprise SLA
-              </span>
-            </div>
+                Subscribe
+              </button>
+            </form>
+            {subDone && (
+              <div className="inline-flex items-center gap-1.5 text-[12.5px] text-[#22C55E] font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Subscribed! We&apos;ll share updates occasionally.</span>
+              </div>
+            )}
           </div>
 
           {/* Column 2: Services */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-mono tracking-widest text-cyan-400 uppercase font-bold">
-              Services
-            </h3>
-            <ul className="space-y-2.5 text-sm text-slate-300">
-              <li>
-                <Link href="/services/web-development" className="hover:text-cyan-400 transition-colors flex items-center gap-1 group font-medium">
-                  <span>Web Development</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/fullstack-development" className="hover:text-cyan-400 transition-colors flex items-center gap-1 group font-medium">
-                  <span>Custom Applications</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/ecommerce-development" className="hover:text-cyan-400 transition-colors flex items-center gap-1 group font-medium">
-                  <span>E-commerce</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/ai-agents" className="hover:text-cyan-400 transition-colors flex items-center gap-1 group font-medium">
-                  <span>AI Agents</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/workflow-automation" className="hover:text-cyan-400 transition-colors flex items-center gap-1 group font-medium">
-                  <span>Workflow Automation</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/api-integrations" className="hover:text-cyan-400 transition-colors flex items-center gap-1 group font-medium">
-                  <span>API Integrations</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400" />
-                </Link>
-              </li>
+          <div className="space-y-3.5">
+            <h3 className="text-[14px] font-bold text-white tracking-tight">Services</h3>
+            <ul className="space-y-2.5 text-[14px] text-[#94A3B8]">
+              <li><Link href="/services/web-development" className="hover:text-[#FF6B1A] transition-colors">Website Development</Link></li>
+              <li><Link href="/services/ecommerce-website-development" className="hover:text-[#FF6B1A] transition-colors">E-Commerce</Link></li>
+              <li><Link href="/services/ai-agents" className="hover:text-[#FF6B1A] transition-colors">AI Agents &amp; Chatbots</Link></li>
+              <li><Link href="/services/voice-ai-agents" className="hover:text-[#FF6B1A] transition-colors">Voice AI Calling</Link></li>
+              <li><Link href="/services/automation" className="hover:text-[#FF6B1A] transition-colors">n8n Automation</Link></li>
+              <li><Link href="/services/whatsapp-automation" className="hover:text-[#FF6B1A] transition-colors">WhatsApp API</Link></li>
             </ul>
           </div>
 
-          {/* Column 3: Company */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-mono tracking-widest text-cyan-400 uppercase font-bold">
-              Company
-            </h3>
-            <ul className="space-y-2.5 text-sm text-slate-300 font-medium">
-              <li>
-                <Link href="/about" className="hover:text-cyan-400 transition-colors">About Us</Link>
-              </li>
-              <li>
-                <Link href="/projects" className="hover:text-cyan-400 transition-colors">Our Work</Link>
-              </li>
-              <li>
-                <a href="#process" className="hover:text-cyan-400 transition-colors">Our Process</a>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-cyan-400 transition-colors">Contact Us</Link>
-              </li>
-              <li>
-                <a href="#white-label" className="text-purple-400 font-bold hover:text-purple-300 transition-colors flex items-center gap-1">
-                  <span>Partnerships</span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 font-bold">HOT</span>
+          {/* Column 3: Solutions */}
+          <div className="space-y-3.5">
+            <h3 className="text-[14px] font-bold text-white tracking-tight">Solutions</h3>
+            <ul className="space-y-2.5 text-[14px] text-[#94A3B8]">
+              <li><Link href="/#solutions" className="hover:text-[#FF6B1A] transition-colors">Business Growth</Link></li>
+              <li><Link href="/industries" className="hover:text-[#FF6B1A] transition-colors">Healthcare &amp; Clinics</Link></li>
+              <li><Link href="/industries" className="hover:text-[#FF6B1A] transition-colors">E-Commerce Brands</Link></li>
+              <li><Link href="/industries" className="hover:text-[#FF6B1A] transition-colors">Real Estate</Link></li>
+              <li><Link href="/trending-solutions" className="hover:text-[#FF6B1A] transition-colors">Turnkey Blueprints</Link></li>
+              <li><Link href="/products" className="hover:text-[#FF6B1A] transition-colors">AI Products</Link></li>
+            </ul>
+          </div>
+
+          {/* Column 4: Company */}
+          <div className="space-y-3.5">
+            <h3 className="text-[14px] font-bold text-white tracking-tight">Company</h3>
+            <ul className="space-y-2.5 text-[14px] text-[#94A3B8]">
+              <li><Link href="/about" className="hover:text-[#FF6B1A] transition-colors">About</Link></li>
+              <li><Link href="/projects" className="hover:text-[#FF6B1A] transition-colors">Work</Link></li>
+              <li><Link href="/services" className="hover:text-[#FF6B1A] transition-colors">All Services</Link></li>
+              <li><Link href="/blog" className="hover:text-[#FF6B1A] transition-colors">Blog</Link></li>
+              <li><Link href="/#audit" className="hover:text-[#FF6B1A] transition-colors">Free Audit</Link></li>
+              <li><Link href="/contact" className="hover:text-[#FF6B1A] transition-colors">Contact</Link></li>
+            </ul>
+          </div>
+
+          {/* Column 5: Contact */}
+          <div className="space-y-3.5">
+            <h3 className="text-[14px] font-bold text-white tracking-tight">Contact</h3>
+            <ul className="space-y-3 text-[14px] text-[#94A3B8]">
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#FF6B1A] shrink-0" />
+                <a href={`tel:${phoneRaw}`} className="hover:text-white transition-colors font-medium">
+                  {phone}
                 </a>
               </li>
-              <li>
-                <Link href="/blog" className="hover:text-cyan-400 transition-colors">Engineering Blog</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Connect */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-mono tracking-widest text-cyan-400 uppercase font-bold">
-              Connect
-            </h3>
-            <ul className="space-y-3 text-sm text-slate-300">
-              <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
-                <a href={`mailto:${email}`} className="hover:text-cyan-400 transition-colors font-medium">
+              <li className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#FF6B1A] shrink-0" />
+                <a href={`mailto:${email}`} className="hover:text-white transition-colors break-all">
                   {email}
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors font-medium">
-                  {whatsappNumber}
+              <li className="flex items-center gap-2.5">
+                <Globe className="w-4 h-4 text-[#FF6B1A] shrink-0" />
+                <a href={SITE_CONFIG.siteUrl} className="hover:text-white transition-colors">
+                  www.{SITE_CONFIG.domain}
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <LinkedinIcon className="w-4 h-4 text-blue-400 shrink-0" />
-                <a href="https://linkedin.com/company/bhsoft-solutions" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-medium">
-                  LinkedIn
-                </a>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#FF6B1A] shrink-0 mt-0.5" />
+                <span className="text-[13px] leading-snug">{SITE_CONFIG.location}</span>
               </li>
-              <li className="flex items-center gap-2">
-                <InstagramIcon className="w-4 h-4 text-pink-400 shrink-0" />
-                <a href="https://instagram.com/bhsoft.solutions" target="_blank" rel="noopener noreferrer" className="hover:text-pink-400 transition-colors font-medium">
-                  Instagram
-                </a>
-              </li>
-              <li className="pt-2 flex items-start gap-2 text-xs text-slate-400">
-                <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span>{SITE_CONFIG.location}</span>
+              <li className="flex items-center gap-2.5 pt-1">
+                <Lock className="w-4 h-4 text-[#22C55E] shrink-0" />
+                <Link href="/admin" className="text-[#CBD5E1] hover:text-[#22C55E] transition-colors font-medium">
+                  Admin Login
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>© 2026 {companyName}. All Rights Reserved.</span>
-            <Link href="/privacy-policy" className="hover:text-cyan-400 transition-colors underline">Privacy Policy</Link>
-            <Link href="/terms-and-conditions" className="hover:text-cyan-400 transition-colors underline">Terms &amp; Conditions</Link>
-            <Link href="/sitemap.xml" className="hover:text-cyan-400 transition-colors">Sitemap</Link>
-            <Link href="/admin" className="text-slate-400 hover:text-cyan-400 flex items-center gap-1 transition-colors">
-              <Lock className="w-3 h-3 text-cyan-400" />
-              <span>Admin Portal</span>
-            </Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <span>Next.js 16 • Three.js • AI Automation</span>
+        {/* Bottom Copyright & Legal Bar */}
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#94A3B8]">
+          <div>© 2026 {companyName}. All Rights Reserved.</div>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
+            <Link href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</Link>
+            <Link href="/llms.txt" className="hover:text-white transition-colors">llms.txt</Link>
           </div>
         </div>
       </div>

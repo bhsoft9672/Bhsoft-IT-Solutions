@@ -1,130 +1,72 @@
 'use client';
 
 import React from 'react';
-import { 
-  Briefcase, 
-  Layers, 
-  Code2, 
-  TrendingUp, 
-  MessageSquare, 
-  Users, 
-  ShieldCheck, 
-  Headphones, 
-  Zap, 
-  CheckCircle2, 
-  Sparkles 
-} from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 export default function WhyBhsoftSection() {
   const pillars = [
     {
-      title: 'Business-First Approach',
-      description: 'We prioritize your revenue, customer experience, and operational efficiency over code vanity.',
-      icon: Briefcase,
-      color: 'cyan',
+      title: 'Business-focused solutions',
+      desc: 'Every feature is tied to real operational time saved, better leads, or smoother revenue.',
     },
     {
-      title: 'Modern Technology Stack',
-      description: 'Built on Next.js 16, React 19, Tailwind CSS, TypeScript, and state-of-the-art AI telephony models.',
-      icon: Layers,
-      color: 'blue',
+      title: 'Modern technology stack',
+      desc: 'Built on Next.js, React, Node.js, PostgreSQL, n8n, and official Meta & OpenAI APIs.',
     },
     {
-      title: 'Custom Solutions',
-      description: 'Zero generic templates or cookie-cutter themes. Everything is crafted bespoke for your unique requirements.',
-      icon: Code2,
-      color: 'purple',
+      title: 'Conversion-focused design',
+      desc: 'Clear hierarchy, fast CTAs, and intuitive user flows built to convert visitors.',
     },
     {
-      title: 'Scalable Development',
-      description: 'Cloud architectures that support your first 100 users up to 1,000,000+ with zero architectural rewrites.',
-      icon: TrendingUp,
-      color: 'emerald',
+      title: 'SEO-friendly development',
+      desc: 'Semantic HTML, clean metadata, sitemaps, schema markup, and llms.txt out of the box.',
     },
     {
-      title: 'Transparent Communication',
-      description: 'Regular asynchronous milestone updates, dedicated project boards, and direct WhatsApp/Slack engineer access.',
-      icon: MessageSquare,
-      color: 'cyan',
+      title: 'Performance optimization',
+      desc: 'Lightweight builds, optimized images, and Core Web Vitals tuned for instant loading.',
     },
     {
-      title: 'Flexible Collaboration',
-      description: 'Fixed-cost project sprints, monthly engineering retainers, or white-label staff augmentation models.',
-      icon: Users,
-      color: 'blue',
+      title: 'Mobile-first development',
+      desc: 'Crisp, responsive layouts tested across phones, tablets, and desktop screens.',
     },
     {
-      title: 'Dedicated Project Execution',
-      description: 'Focused sprint cycles with clear acceptance criteria and strict milestone sign-offs before deployment.',
-      icon: ShieldCheck,
-      color: 'purple',
+      title: 'Transparent communication',
+      desc: 'Direct updates with engineers over WhatsApp and clear milestone tracking.',
     },
     {
-      title: 'Long-Term Technical Support',
-      description: 'Post-launch maintenance, security patches, performance audits, and continuous feature expansion.',
-      icon: Headphones,
-      color: 'emerald',
+      title: 'Long-term support',
+      desc: 'Post-launch monitoring, prompt refinements, security updates, and scaling help.',
+    },
+    {
+      title: 'One digital partner',
+      desc: 'Websites, online stores, AI agents, voice calling, and automation under one roof.',
     },
   ];
 
   return (
-    <section id="why-choose-us" className="relative py-28 sm:py-36 bg-[#070B14] overflow-hidden border-t border-white/5">
-      {/* Ambient Lighting */}
-      <div className="ambient-glow -top-24 -left-24 w-[600px] h-[600px] bg-cyan-600/15 pointer-events-none" />
-      <div className="ambient-glow -bottom-24 -right-24 w-[600px] h-[600px] bg-purple-600/15 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            <span>THE BHSOFT ADVANTAGE</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-heading">
-            More Than Development. <br />
-            <span className="text-gradient-cyan-blue">A Technology Partnership</span>.
+    <section id="why-bhsoft" className="py-20 sm:py-28 bg-white">
+      <div className="ib-wrap">
+        <div className="max-w-2xl mb-12 space-y-3">
+          <span className="ib-kicker">Why BHSOFT</span>
+          <h2
+            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
+          >
+            Why businesses choose BHSOFT
           </h2>
-
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            We operate as your high-performing external CTO and engineering department, turning complex technology into your strongest competitive edge.
-          </p>
         </div>
 
-        {/* 8 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pillars.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={idx}
-                className="group relative p-7 rounded-3xl glass-panel border border-white/10 hover:border-cyan-400/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(34,211,238,0.15)]"
-              >
-                {/* Subtle Hover Flare */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyan-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-                <div className="space-y-4 relative z-10">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-900/90 border border-white/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 group-hover:border-cyan-400/50 transition-all shadow-inner">
-                    <Icon className="w-6 h-6" />
-                  </div>
-
-                  <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors font-heading">
-                    {pillar.title}
-                  </h3>
-
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    {pillar.description}
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-white/5 flex items-center gap-2 text-xs font-mono text-cyan-400/90 relative z-10">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <span>Guaranteed Standard</span>
-                </div>
+        {/* 3x3 Clean Borderless Items with Hairline Bottom Borders Only */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-2">
+          {pillars.map((p) => (
+            <div key={p.title} className="py-6 border-b border-[#E5E7EB] flex items-start gap-3.5">
+              <CheckCircle2 className="w-5 h-5 text-[#FF6B1A] shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-[17px] font-bold text-[#1F2937]">{p.title}</h3>
+                <p className="text-[14.5px] text-[#64748B] leading-[1.6] mt-1">{p.desc}</p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

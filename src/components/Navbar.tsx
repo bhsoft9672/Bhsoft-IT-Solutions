@@ -2,217 +2,446 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight, ChevronDown, Sparkles, Globe, Layers, ShoppingCart, Bot, Cpu, Workflow, Network, Handshake } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+  Rocket,
+  BookOpen,
+  Layers,
+  Package,
+  HelpCircle,
+  Cpu,
+  MessageSquare,
+  Phone,
+} from 'lucide-react';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
 
 export default function Navbar() {
   const { settings } = useSiteSettings();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdown, setServicesDropdown] = useState(false);
-  const pathname = usePathname();
+  const [progress, setProgress] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<'services' | 'resources' | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Industries', href: '/#industries' },
-    { name: 'Process', href: '/#process' },
-    { name: 'Work', href: '/projects' },
-    { name: 'White-Label', href: '/#white-label', highlight: true },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Contact', href: '/#contact' },
+  const whatsappNumber = settings?.whatsappNumber || SITE_CONFIG.whatsappNumber;
+  const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+    SITE_CONFIG.whatsappMessage
+  )}`;
+  const brandShort = settings?.shortName || 'BHSOFT';
+
+  const serviceColumns = [
+    {
+      groups: [
+        {
+          heading: 'WEB DEVELOPMENT',
+          links: [
+            { label: 'Website Development', href: '/services/web-development' },
+            { label: 'E-Commerce Stores', href: '/services/ecommerce-website-development' },
+            { label: 'Landing Pages & Funnels', href: '/services/web-development' },
+            { label: 'Technical SEO & Speed', href: '/services/seo-services' },
+          ],
+        },
+        {
+          heading: 'SOFTWARE & APPS',
+          links: [
+            { label: 'Custom Software & SaaS', href: '/services/custom-software' },
+            { label: 'Mobile Apps (iOS / Android)', href: '/services/app-development' },
+            { label: 'CRM & Lead Pipelines', href: '/services/crm' },
+            { label: 'API & Webhooks', href: '/services/automation' },
+          ],
+        },
+      ],
+    },
+    {
+      groups: [
+        {
+          heading: 'AI & AUTOMATION',
+          links: [
+            { label: 'AI Agents & Chatbots', href: '/services/ai-agents' },
+            { label: 'AI Voice Calling Agents', href: '/services/voice-ai-agents' },
+            { label: 'n8n Workflow Automation', href: '/services/automation' },
+            { label: 'WhatsApp Cloud API', href: '/services/whatsapp-automation' },
+          ],
+        },
+        {
+          heading: 'PARTNERSHIPS',
+          links: [
+            { label: 'White-Label Development', href: '/#solutions' },
+            { label: 'Turnkey Blueprints', href: '/trending-solutions' },
+            { label: 'Ready-to-Deploy Products', href: '/products' },
+          ],
+        },
+      ],
+    },
+    {
+      groups: [
+        {
+          heading: 'INDUSTRY SYSTEMS',
+          links: [
+            { label: 'Healthcare & Clinics', href: '/industries' },
+            { label: 'E-Commerce & Retail', href: '/industries' },
+            { label: 'Real Estate & PropTech', href: '/industries' },
+            { label: 'Restaurants & Cloud Kitchens', href: '/industries' },
+          ],
+        },
+        {
+          heading: 'GROWTH & INFRA',
+          links: [
+            { label: 'SEO & Google Ranking', href: '/services/seo-services' },
+            { label: 'Core Web Vitals Audit', href: '/#audit' },
+            { label: 'Cloud Deployment & Support', href: '/contact' },
+          ],
+        },
+      ],
+    },
   ];
 
-  const brandName = settings?.shortName || 'BHSoft';
-
-  const serviceItems = [
-    { title: 'Web Development', href: '/services/web-development', icon: Globe, desc: 'Responsive, fast Next.js websites' },
-    { title: 'Full-Stack Development', href: '/services/fullstack-development', icon: Layers, desc: 'Custom platforms & dashboards' },
-    { title: 'E-commerce Solutions', href: '/services/ecommerce-development', icon: ShoppingCart, desc: 'High-conversion online stores' },
-    { title: 'AI Agents & Chatbots', href: '/services/ai-agents', icon: Bot, desc: '24/7 autonomous assistants' },
-    { title: 'AI & Workflow Automation', href: '/services/workflow-automation', icon: Cpu, desc: 'n8n & zero-touch processes' },
-    { title: 'Process Automation', href: '/services/business-process-automation', icon: Workflow, desc: 'Smart business operations' },
-    { title: 'API Integrations', href: '/services/api-integrations', icon: Network, desc: 'CRMs, WhatsApp & payment bridges' },
-    { title: 'White-Label Development', href: '/#white-label', icon: Handshake, desc: 'Dedicated partner for agencies' },
+  const resources = [
+    {
+      title: 'Blogs',
+      desc: 'Articles & engineering insights',
+      href: '/blog',
+      icon: BookOpen,
+      tone: 'orange',
+    },
+    {
+      title: 'Blueprints',
+      desc: 'Turnkey app & SaaS stacks',
+      href: '/trending-solutions',
+      icon: Layers,
+      tone: 'green',
+    },
+    {
+      title: 'Products',
+      desc: 'Ready-to-deploy AI tools',
+      href: '/products',
+      icon: Package,
+      tone: 'orange',
+    },
+    {
+      title: 'Tech Stack',
+      desc: 'Platforms we engineer with',
+      href: '/#technology',
+      icon: Cpu,
+      tone: 'green',
+    },
+    {
+      title: 'FAQ',
+      desc: 'Quick answers & timelines',
+      href: '/#faq',
+      icon: HelpCircle,
+      tone: 'orange',
+    },
+    {
+      title: 'Free Audit',
+      desc: 'Website & workflow review',
+      href: '/#audit',
+      icon: MessageSquare,
+      tone: 'green',
+    },
   ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#070B14]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)] py-3'
-          : 'bg-[#070B14]/40 backdrop-blur-md border-b border-white/5 py-4'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
-          {/* Brand Logo with Glowing Emblem */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-cyan-400/50 shadow-[0_0_15px_rgba(34,211,238,0.3)] group-hover:scale-105 transition-transform bg-slate-900 flex items-center justify-center font-black text-white text-base">
-              BH
+    <>
+      {/* Top thin scroll-progress bar (#FF6B1A -> #22C55E) */}
+      <div className="fixed top-0 left-0 right-0 z-[120] h-[3px] bg-transparent pointer-events-none">
+        <div
+          className="h-full transition-[width] duration-75 ease-out"
+          style={{
+            width: `${progress}%`,
+            background: 'linear-gradient(90deg, #FF6B1A 0%, #F59E0B 50%, #22C55E 100%)',
+          }}
+        />
+      </div>
+
+      {/* Main Sticky Header (78px tall) */}
+      <header
+        className={`ib-hdr sticky top-0 z-[100] w-full ${scrolled ? 'scr' : ''}`}
+        onMouseLeave={() => setOpenMenu(null)}
+      >
+        <div className="ib-wrap h-[74px] sm:h-[78px] flex items-center justify-between gap-4">
+          {/* Left: Brand Logo */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+            <div className="w-10 h-10 rounded-[10px] overflow-hidden border border-[#E5E7EB] bg-white shadow-xs flex items-center justify-center shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={SITE_CONFIG.logoImage}
+                alt={`${brandShort} Logo`}
+                className="w-full h-full object-cover"
+                width={40}
+                height={40}
+              />
             </div>
-            <div className="flex flex-col">
-              <span className="text-lg font-black tracking-tight text-white flex items-center gap-1.5 font-heading">
-                {brandName} <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">DIGITAL</span>
+            <div className="flex flex-col leading-none">
+              <span className="text-[19px] font-extrabold tracking-tight text-[#FF6B1A]">
+                {brandShort}
               </span>
-              <span className="text-[9px] text-slate-400 font-mono tracking-wider uppercase font-semibold">
-                WEB • AI AGENTS • AUTOMATION
+              <span className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#16A34A] mt-0.5">
+                IT SOLUTIONS
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7">
-            {/* Services Dropdown */}
+          {/* Center: Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-[15px] font-medium text-[#1F2937]">
+            <Link href="/" className="hover:text-[#FF6B1A] transition-colors">
+              Home
+            </Link>
+
+            {/* Services Mega-Menu Trigger */}
             <div
               className="relative"
-              onMouseEnter={() => setServicesDropdown(true)}
-              onMouseLeave={() => setServicesDropdown(false)}
+              onMouseEnter={() => setOpenMenu('services')}
             >
               <button
-                className="flex items-center gap-1 text-sm font-semibold text-slate-300 hover:text-cyan-400 transition-colors py-2"
-                aria-expanded={servicesDropdown}
+                type="button"
+                onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
+                aria-expanded={openMenu === 'services'}
+                className={`inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${
+                  openMenu === 'services' ? 'text-[#FF6B1A]' : 'hover:text-[#FF6B1A]'
+                }`}
               >
-                Services
+                <span>Services</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    servicesDropdown ? 'rotate-180 text-cyan-400' : ''
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    openMenu === 'services' ? 'rotate-180 text-[#FF6B1A]' : 'text-[#64748B]'
+                  }`}
+                />
+              </button>
+            </div>
+
+            <Link href="/#solutions" className="hover:text-[#FF6B1A] transition-colors">
+              Solutions
+            </Link>
+            <Link href="/#industries" className="hover:text-[#FF6B1A] transition-colors">
+              Industries
+            </Link>
+            <Link href="/projects" className="hover:text-[#FF6B1A] transition-colors">
+              Work
+            </Link>
+            <Link href="/about" className="hover:text-[#FF6B1A] transition-colors">
+              About
+            </Link>
+
+            {/* Resources Dropdown Trigger */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenMenu('resources')}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenMenu(openMenu === 'resources' ? null : 'resources')}
+                aria-expanded={openMenu === 'resources'}
+                className={`inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${
+                  openMenu === 'resources' ? 'text-[#FF6B1A]' : 'hover:text-[#FF6B1A]'
+                }`}
+              >
+                <span>Resources</span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    openMenu === 'resources' ? 'rotate-180 text-[#FF6B1A]' : 'text-[#64748B]'
                   }`}
                 />
               </button>
 
-              {servicesDropdown && (
-                <div className="absolute top-full -left-12 w-96 pt-2 z-50">
-                  <div className="p-3.5 rounded-2xl glass-panel border border-white/10 shadow-2xl backdrop-blur-2xl space-y-1">
-                    <div className="grid grid-cols-1 gap-1">
-                      {serviceItems.map((srv, idx) => {
-                        const Icon = srv.icon;
-                        return (
-                          <Link
-                            key={idx}
-                            href={srv.href}
-                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-900/80 transition-colors group"
+              {openMenu === 'resources' && (
+                <div className="absolute right-0 lg:left-1/2 lg:-translate-x-1/2 top-full pt-3 z-50">
+                  <div
+                    className="w-[560px] max-w-[92vw] bg-white border border-[#E5E7EB] p-5 grid grid-cols-2 gap-3"
+                    style={{
+                      borderRadius: '24px',
+                      boxShadow: '0 2px 4px rgba(31,41,55,.05), 0 16px 40px rgba(31,41,55,.10)',
+                    }}
+                  >
+                    {resources.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.title}
+                          href={item.href}
+                          onClick={() => setOpenMenu(null)}
+                          className="flex items-start gap-3.5 p-3 rounded-[14px] hover:bg-[#F8FAFC] border border-transparent hover:border-[#E5E7EB] transition-all group"
+                        >
+                          <div
+                            className={`w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 ${
+                              item.tone === 'orange'
+                                ? 'bg-[#FFF4EC] text-[#FF6B1A]'
+                                : 'bg-[#E8F7F0] text-[#16A34A]'
+                            }`}
                           >
-                            <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mt-0.5 group-hover:scale-105 transition-transform shrink-0">
-                              <Icon className="w-4 h-4" />
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <div className="text-[14.5px] font-bold text-[#1F2937] group-hover:text-[#FF6B1A] transition-colors">
+                              {item.title}
                             </div>
-                            <div>
-                              <div className="text-xs font-bold text-white group-hover:text-cyan-300 flex items-center gap-1">
-                                {srv.title}
-                                <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400" />
-                              </div>
-                              <p className="text-[11px] text-slate-400 line-clamp-1">{srv.desc}</p>
+                            <div className="text-[12.5px] text-[#64748B] leading-snug">
+                              {item.desc}
                             </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               )}
             </div>
 
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-sm font-semibold transition-colors flex items-center gap-1.5 ${
-                    link.highlight
-                      ? 'text-purple-400 hover:text-purple-300'
-                      : isActive
-                      ? 'text-cyan-400 font-bold'
-                      : 'text-slate-300 hover:text-cyan-400'
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  {link.highlight && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 font-bold">
-                      AGENCY
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
+            <Link href="/contact" className="hover:text-[#FF6B1A] transition-colors">
+              Contact
+            </Link>
           </nav>
 
-          {/* Action Button */}
-          <div className="hidden lg:flex items-center gap-4">
-            <Link
-              href="/#contact"
-              className="relative inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold font-mono tracking-wide uppercase text-slate-950 bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-500 rounded-xl shadow-[0_0_20px_rgba(34,211,238,0.3)] hover:shadow-[0_0_30px_rgba(34,211,238,0.5)] hover:scale-105 active:scale-95 transition-all group overflow-hidden"
-            >
-              <span className="relative z-10 flex items-center gap-1.5">
-                Start Your Project
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </span>
+          {/* Right: Primary Orange CTA & Mobile Toggle */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link href="/#audit" className="hidden lg:inline-flex ib-btn-p !py-2.5 !px-5 !text-[14.5px]">
+              Get Free Quote
             </Link>
-          </div>
 
-          {/* Mobile Hamburger Button */}
-          <div className="lg:hidden flex items-center">
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-300 hover:text-white focus:outline-none"
-              aria-label="Toggle mobile menu"
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Open menu"
+              className="lg:hidden w-11 h-11 rounded-[10px] border border-[#E5E7EB] bg-white flex items-center justify-center text-[#1F2937] hover:border-[#FF6B1A] hover:text-[#FF6B1A] transition-colors cursor-pointer"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-cyan-400" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Slide-down Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-4 pb-6 pt-3 border-t border-white/10 glass-panel rounded-2xl p-5 shadow-2xl">
-            <div className="space-y-3 mb-6">
-              <div className="text-xs font-mono text-cyan-400 tracking-wider uppercase font-bold">Services</div>
-              <div className="grid grid-cols-1 gap-1.5 pl-2 border-l border-cyan-500/30">
-                {serviceItems.map((srv, idx) => (
-                  <Link
-                    key={idx}
-                    href={srv.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-sm font-medium text-slate-300 hover:text-cyan-400 flex items-center justify-between py-1"
-                  >
-                    <span>{srv.title}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
-                  </Link>
-                ))}
-              </div>
-
-              <div className="text-xs font-mono text-cyan-400 tracking-wider uppercase pt-3 mb-2 font-bold">Navigation</div>
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-sm font-semibold text-slate-300 hover:text-cyan-400 py-1.5"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-
-            <Link
-              href="/#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold font-mono uppercase tracking-wider text-slate-950 bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-500 rounded-xl shadow-md"
+        {/* Full-Width Centered Services Mega-Menu */}
+        {openMenu === 'services' && (
+          <div className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 w-[min(980px,94vw)]">
+            <div
+              className="bg-white border border-[#E5E7EB] p-7 grid grid-cols-4 gap-6"
+              style={{
+                borderRadius: '24px',
+                boxShadow: '0 2px 4px rgba(31,41,55,.05), 0 18px 44px rgba(31,41,55,.10)',
+              }}
             >
-              Start Your Project →
-            </Link>
+              {serviceColumns.map((col, cIdx) => (
+                <div key={cIdx} className="space-y-5">
+                  {col.groups.map((grp) => (
+                    <div key={grp.heading}>
+                      <div className="text-[11px] font-bold tracking-[0.08em] text-[#94A3B8] uppercase mb-2.5">
+                        {grp.heading}
+                      </div>
+                      <ul className="space-y-1.5">
+                        {grp.links.map((lk) => (
+                          <li key={lk.label}>
+                            <Link
+                              href={lk.href}
+                              onClick={() => setOpenMenu(null)}
+                              className="text-[14px] font-medium text-[#1F2937] hover:text-[#FF6B1A] transition-colors block py-0.5"
+                            >
+                              {lk.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ))}
+
+              {/* Warm Peach Highlight Column */}
+              <div className="bg-[#FFF4EC] border border-[#FFE0CC] rounded-[16px] p-5 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="w-10 h-10 rounded-[10px] bg-white border border-[#FFE0CC] flex items-center justify-center text-[#FF6B1A]">
+                    <Rocket className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[17px] font-bold text-[#1F2937] leading-snug">
+                    Not sure what you need?
+                  </h4>
+                  <p className="text-[13px] text-[#64748B] leading-relaxed">
+                    Tell us your business goal and we&apos;ll recommend the right website, AI agent, or automation workflow.
+                  </p>
+                </div>
+
+                <div className="space-y-2.5 pt-5">
+                  <Link
+                    href="/#audit"
+                    onClick={() => setOpenMenu(null)}
+                    className="ib-btn-p w-full !py-2.5 !px-4 !text-[13.5px]"
+                  >
+                    Start Your Project
+                  </Link>
+                  <Link
+                    href="/services"
+                    onClick={() => setOpenMenu(null)}
+                    className="inline-flex items-center justify-center gap-1 w-full text-[13px] font-semibold text-[#C2410C] hover:text-[#FF6B1A] transition-colors"
+                  >
+                    <span>All services</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         )}
+
+        {/* Mobile Slide-Down Drawer */}
+        {mobileOpen && (
+          <div className="lg:hidden bg-white border-t border-[#E5E7EB] max-h-[78vh] overflow-y-auto px-5 py-5 space-y-5 shadow-lg">
+            <div className="grid grid-cols-2 gap-2 text-[14.5px] font-semibold text-[#1F2937]">
+              <Link href="/" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Home</Link>
+              <Link href="/services" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">All Services</Link>
+              <Link href="/#solutions" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Solutions</Link>
+              <Link href="/industries" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Industries</Link>
+              <Link href="/projects" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Work</Link>
+              <Link href="/about" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">About</Link>
+              <Link href="/blog" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Blog</Link>
+              <Link href="/trending-solutions" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Blueprints</Link>
+              <Link href="/products" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Products</Link>
+              <Link href="/contact" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Contact</Link>
+            </div>
+
+            <div className="pt-3 border-t border-[#E5E7EB] flex items-center justify-between text-[13px] text-[#64748B]">
+              <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="inline-flex items-center gap-1.5 font-semibold text-[#1F2937]">
+                <Phone className="w-4 h-4 text-[#FF6B1A]" />
+                {SITE_CONFIG.phone}
+              </a>
+              <Link href="/admin" onClick={() => setMobileOpen(false)} className="font-semibold text-[#64748B] hover:text-[#FF6B1A]">
+                Admin Login
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Mobile Fixed Bottom Dual Action Bar (matching Innova Bharat reference) */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-[95] bg-white/95 backdrop-blur-md border-t border-[#E5E7EB] px-3 py-2.5 grid grid-cols-2 gap-2.5 shadow-[0_-6px_24px_rgba(31,41,55,0.08)]">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ib-btn-g !py-2.5 !px-3 !text-[14px] !rounded-[10px]"
+        >
+          <MessageSquare className="w-4 h-4" />
+          <span>WhatsApp</span>
+        </a>
+        <Link
+          href="/#audit"
+          className="ib-btn-p !py-2.5 !px-3 !text-[14px] !rounded-[10px]"
+        >
+          <span>Get Free Quote</span>
+        </Link>
       </div>
-    </header>
+    </>
   );
 }

@@ -1,24 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk, Inter } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import PublicShell from '@/components/PublicShell';
 import JsonLd from '@/components/JsonLd';
 import { SITE_CONFIG } from '@/data/siteConfig';
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
-const inter = Inter({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#070B14',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -112,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark scroll-smooth ${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang="en" className={`scroll-smooth ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
@@ -122,7 +124,7 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
       </head>
-      <body className="bg-[#070B14] text-white antialiased selection:bg-cyan-400 selection:text-slate-950 font-sans">
+      <body className="bg-white text-[#1F2937] antialiased font-sans">
         <JsonLd type="global" />
         <PublicShell>{children}</PublicShell>
       </body>

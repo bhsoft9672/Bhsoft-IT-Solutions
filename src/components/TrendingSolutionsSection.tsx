@@ -75,48 +75,44 @@ export default function TrendingSolutionsSection() {
   const whatsappBaseUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}`;
 
   return (
-    <section id="blueprints" className="relative py-28 sm:py-36 bg-[#070B14] overflow-hidden border-t border-white/10">
-      {/* Ambient Glows */}
-      <div className="ambient-glow top-1/4 -left-32 w-[600px] h-[600px] bg-cyan-600/15 pointer-events-none" />
-      <div className="ambient-glow bottom-1/4 -right-32 w-[600px] h-[600px] bg-blue-600/15 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="blueprints" className="py-16 sm:py-24 bg-[#F8FAFC] border-t border-[#E5E7EB]">
+      <div className="ib-wrap">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono uppercase tracking-wider mb-3 font-bold shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              Turnkey Software Stacks
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase font-heading">
-              EXPLORE EVERY <span className="text-gradient-cyan-blue">BLUEPRINT</span>.
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="space-y-3">
+            <span className="ib-kicker">Turnkey software stacks</span>
+            <h2
+              className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+              style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
+            >
+              Explore every blueprint
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 max-w-2xl mt-3 leading-relaxed font-normal">
-              Production-tested architecture blueprints engineered for rapid commercial deployment. Select any category to explore specifications, technology stacks, and deployment timelines.
+            <p className="text-[16.5px] text-[#64748B] max-w-2xl leading-[1.65]">
+              Production-tested architecture blueprints engineered for rapid commercial deployment. Select any category to explore specifications, tech stacks, and timelines.
             </p>
           </div>
 
-          <div className="text-xs font-mono text-slate-300 font-bold bg-slate-900/90 px-4 py-2 rounded-xl border border-white/10 shadow-inner self-start md:self-auto">
-            Showing <span className="text-cyan-400 font-black">{filteredBlueprints.length}</span> of 94 Blueprints
+          <div className="text-[13px] font-semibold text-[#64748B] bg-white px-4 py-2 rounded-full border border-[#E5E7EB] self-start md:self-auto">
+            Showing <span className="text-[#FF6B1A] font-bold">{filteredBlueprints.length}</span> of 94 Blueprints
           </div>
         </div>
 
-        {/* Category Filter Pills (matching user's reference image 1) */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none mb-10 -mx-4 px-4 sm:mx-0 sm:px-0">
+        {/* Category Filter Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none mb-8">
           {BLUEPRINT_CATEGORIES.map((cat) => {
             const isSelected = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                className={`px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   isSelected
-                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-lg shadow-cyan-500/25 scale-105'
-                    : 'bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 border border-white/10 shadow-2xs'
+                    ? 'bg-[#FF6B1A] text-white shadow-[0_6px_18px_-6px_rgba(255,107,26,0.55)]'
+                    : 'bg-white text-[#1F2937] hover:border-[#FFC9A8] border border-[#E5E7EB]'
                 }`}
               >
                 <span>{cat.name}</span>
-                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-black/20 text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'}`}>
+                <span className={`text-[11px] px-1.5 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-[#F1F5F9] text-[#64748B]'}`}>
                   {cat.count}
                 </span>
               </button>
@@ -124,81 +120,69 @@ export default function TrendingSolutionsSection() {
           })}
         </div>
 
-        {/* Blueprints Grid (4 columns like reference image 1) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Blueprints Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {filteredBlueprints.map((item) => {
             const Icon = ICON_MAP[item.iconName] || Layers;
 
             return (
               <div
                 key={item.id}
-                className="group relative rounded-3xl glass-panel border border-white/10 hover:border-cyan-400/50 bg-slate-900/60 hover:bg-slate-900/90 hover:shadow-[0_20px_40px_-15px_rgba(34,211,238,0.2)] transition-all flex flex-col justify-between overflow-hidden hover:-translate-y-2 duration-300"
+                className="ib-card flex flex-col justify-between overflow-hidden group"
               >
-                {/* 3D Isometric Styled Header Thumbnail */}
-                <div className={`relative h-44 w-full bg-gradient-to-br ${item.gradient} p-4 flex flex-col justify-between overflow-hidden`}>
-                  {/* Subtle isometric grid overlay */}
+                <div className={`relative h-40 w-full bg-gradient-to-br ${item.gradient} p-4 flex flex-col justify-between overflow-hidden`}>
                   <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:14px_14px]" />
-                  
-                  {/* Glowing 3D Orb Effect */}
-                  <div className="absolute -bottom-8 -right-8 w-28 h-28 rounded-full bg-white/20 blur-xl group-hover:scale-125 transition-transform duration-500" />
-                  <div className="absolute top-2 -left-6 w-20 h-20 rounded-full bg-white/15 blur-lg" />
 
-                  {/* Top Category Badge */}
                   <div className="flex items-center justify-between z-10">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md text-white/95 border border-white/20">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/35 backdrop-blur-sm text-white border border-white/20">
                       {item.categoryBadge}
                     </span>
                     {item.popular && (
-                      <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-400 text-slate-950 shadow-xs">
-                        HOT
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#FF6B1A] text-white">
+                        Popular
                       </span>
                     )}
                   </div>
 
-                  {/* Center 3D Isometric Graphic Representation */}
                   <div className="relative my-auto flex items-center justify-center z-10">
-                    <div className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white shadow-[0_8px_20px_rgba(0,0,0,0.35)] group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
-                      <Icon className="w-8 h-8 drop-shadow-md" />
+                    <div className="w-14 h-14 rounded-[14px] bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
+                      <Icon className="w-7 h-7" />
                     </div>
                   </div>
 
-                  {/* Bottom timeline badge */}
-                  <div className="flex items-center justify-between z-10 text-[10px] font-mono text-white/80">
+                  <div className="flex items-center justify-between z-10 text-[11px] font-semibold text-white/90">
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-white/70" /> {item.timeline}
+                      <Clock className="w-3 h-3" /> {item.timeline}
                     </span>
                     <span>Ready Stack</span>
                   </div>
                 </div>
 
-                {/* Content */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors font-heading">
+                    <h3 className="text-[16.5px] font-bold text-[#1F2937] group-hover:text-[#FF6B1A] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-slate-300 mt-2 leading-relaxed line-clamp-3 font-normal">
+                    <p className="text-[13.5px] text-[#64748B] mt-1.5 leading-relaxed line-clamp-3">
                       {item.description}
                     </p>
                   </div>
 
-                  {/* Tech stack badges */}
-                  <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-1">
+                  <div className="mt-4 pt-3 border-t border-[#F1F5F9] flex flex-wrap gap-1.5">
                     {item.techStack.slice(0, 3).map((t, idx) => (
-                      <span key={idx} className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-800/80 text-cyan-300 border border-white/10">
+                      <span key={idx} className="ib-chip !text-[11px]">
                         {t}
                       </span>
                     ))}
                   </div>
 
-                  {/* Action Link (like user image 1: "View blueprint ->") */}
-                  <div className="mt-5 pt-3 border-t border-white/10">
+                  <div className="mt-4 pt-3 border-t border-[#F1F5F9]">
                     <button
                       onClick={() => setActiveBlueprint(item)}
-                      className="w-full inline-flex items-center justify-between text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors group/btn cursor-pointer"
+                      className="w-full inline-flex items-center justify-between text-[13.5px] font-semibold text-[#FF6B1A] hover:text-[#E85A0C] transition-colors cursor-pointer"
                     >
-                      <span className="font-semibold">View blueprint</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                      <span>View blueprint</span>
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -208,34 +192,29 @@ export default function TrendingSolutionsSection() {
         </div>
 
         {/* Bottom CTA Bar */}
-        <div className="mt-16 p-8 rounded-3xl glass-panel bg-slate-900/80 border border-white/10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-14 p-7 sm:p-9 rounded-[24px] bg-[#FFF4EC] border border-[#FFE0CC] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider block mb-1">
-              Need a Custom Architecture?
-            </span>
-            <h3 className="text-xl sm:text-2xl font-black text-white font-heading">
+            <span className="ib-kicker mb-2">Need a custom architecture?</span>
+            <h3 className="text-[22px] sm:text-[26px] font-bold text-[#1F2937]">
               Can&apos;t find your exact industry blueprint?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
-              We design custom enterprise blueprints tailored to your proprietary business workflows, databases, and operational requirements.
+            <p className="text-[14.5px] text-[#64748B] mt-1 max-w-xl">
+              We design custom software blueprints tailored to your proprietary business workflows, databases, and operational needs.
             </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/contact"
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/20 hover:scale-105 active:scale-95 transition-all"
-            >
+            <Link href="/contact" className="ib-btn-p">
               Request Custom Blueprint
             </Link>
             <a
               href={`${whatsappBaseUrl}?text=${encodeURIComponent('Hi BHSOFT, I need a custom app architecture blueprint for my business.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 transition-colors"
+              className="ib-btn-g !px-3.5"
               title="Chat on WhatsApp"
             >
-              <MessageSquare className="w-5 h-5 fill-emerald-500" />
+              <MessageSquare className="w-5 h-5" />
             </a>
           </div>
         </div>
@@ -243,23 +222,22 @@ export default function TrendingSolutionsSection() {
 
       {/* Blueprint Detail Modal */}
       {activeBlueprint && (
-        <div 
+        <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="blueprint-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-[#111827]/70 backdrop-blur-sm"
         >
-          <div className="relative w-full max-w-2xl bg-[#0D1424] rounded-3xl border border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            {/* Modal Header */}
+          <div className="relative w-full max-w-2xl bg-white rounded-[24px] border border-[#E5E7EB] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             <div className={`p-6 bg-gradient-to-r ${activeBlueprint.gradient} text-white flex items-center justify-between`}>
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/30 border border-white/20">
+                <span className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/30 border border-white/20">
                   {activeBlueprint.categoryBadge} BLUEPRINT
                 </span>
-                <h3 id="blueprint-modal-title" className="text-2xl font-black mt-2 font-heading">
+                <h3 id="blueprint-modal-title" className="text-[24px] font-extrabold mt-2">
                   {activeBlueprint.title}
                 </h3>
-                <p className="text-xs text-white/90 mt-1 flex items-center gap-2">
+                <p className="text-[13px] text-white/90 mt-1 flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" /> Typical Delivery: {activeBlueprint.timeline}
                 </p>
               </div>
@@ -273,40 +251,37 @@ export default function TrendingSolutionsSection() {
               </button>
             </div>
 
-            {/* Modal Body */}
-            <div className="p-6 overflow-y-auto space-y-6 flex-1 text-slate-200 bg-[#0D1424]">
+            <div className="p-6 overflow-y-auto space-y-6 flex-1 bg-white">
               <div>
-                <h4 className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider mb-2">
+                <h4 className="text-[12px] font-bold text-[#FF6B1A] uppercase tracking-wider mb-2">
                   Architecture Overview
                 </h4>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-[15px] text-[#64748B] leading-relaxed">
                   {activeBlueprint.description}
                 </p>
               </div>
 
-              {/* Core Features */}
               <div>
-                <h4 className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider mb-3">
+                <h4 className="text-[12px] font-bold text-[#16A34A] uppercase tracking-wider mb-3">
                   Key Modules &amp; Capabilities Included
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {activeBlueprint.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2 p-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs text-slate-200">
-                      <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2 p-3 rounded-[12px] bg-[#F8FAFC] border border-[#E5E7EB] text-[13.5px] text-[#1F2937]">
+                      <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Tech Stack */}
               <div>
-                <h4 className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider mb-2">
+                <h4 className="text-[12px] font-bold text-[#1F2937] uppercase tracking-wider mb-2">
                   Production Technology Stack
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {activeBlueprint.techStack.map((tech, idx) => (
-                    <span key={idx} className="text-xs font-mono px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 font-semibold">
+                    <span key={idx} className="ib-chip ib-chip-or">
                       {tech}
                     </span>
                   ))}
@@ -314,26 +289,24 @@ export default function TrendingSolutionsSection() {
               </div>
             </div>
 
-            {/* Modal Footer */}
-            <div className="p-5 bg-[#070B14] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-slate-400 font-mono">
-                Full IP Ownership • Clean Documentation • 24/7 SLA
+            <div className="p-5 bg-[#F8FAFC] border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="text-[12.5px] text-[#64748B] font-medium">
+                Full IP Ownership • Clean Docs • Ongoing Support
               </span>
 
-              <div className="flex items-center gap-3 w-full sm:w-auto">
+              <div className="flex items-center gap-2.5 w-full sm:w-auto">
                 <a
                   href={`${whatsappBaseUrl}?text=${encodeURIComponent(`Hi BHSOFT, I want to deploy the "${activeBlueprint.title}" blueprint for my business. Can we discuss pricing and timeline?`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
+                  className="ib-btn-g flex-1 sm:flex-none !py-2.5 !px-4 !text-[13.5px]"
                 >
-                  <MessageSquare className="w-4 h-4 fill-white" />
+                  <MessageSquare className="w-4 h-4" />
                   <span>Deploy via WhatsApp</span>
                 </a>
-
                 <Link
                   href={`/contact?blueprint=${encodeURIComponent(activeBlueprint.title)}`}
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
+                  className="ib-btn-p flex-1 sm:flex-none !py-2.5 !px-4 !text-[13.5px]"
                 >
                   <span>Book Consultation</span>
                   <ExternalLink className="w-3.5 h-3.5" />
