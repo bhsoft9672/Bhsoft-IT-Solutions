@@ -414,7 +414,7 @@ body {
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 .ib-hdr.scr {
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: saturate(1.6) blur(14px);
   -webkit-backdrop-filter: saturate(1.6) blur(14px);
   box-shadow: 0 4px 20px -10px rgba(31, 41, 55, 0.12);

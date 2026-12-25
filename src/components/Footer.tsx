@@ -174,13 +174,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Legal Bar */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#94A3B8]">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#94A3B8] md:pr-20">
           <div>© 2026 {companyName}. All Rights Reserved.</div>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
-            <Link href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</Link>
-            <Link href="/llms.txt" className="hover:text-white transition-colors">llms.txt</Link>
+            <a href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</a>
+            <a href="/llms.txt" className="hover:text-white transition-colors">llms.txt</a>
           </div>
         </div>
       </div>
