@@ -13,7 +13,7 @@ export default function TestimonialsSection() {
         <div className="max-w-2xl mb-12 space-y-3">
           <span className="ib-kicker ib-kicker-g">Testimonials</span>
           <h2
-            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
             style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
           >
             What our clients say
@@ -37,14 +37,14 @@ export default function TestimonialsSection() {
                     <Star key={idx} className="w-4.5 h-4.5 fill-[#FBBF24] text-[#FBBF24]" />
                   ))}
                 </div>
-                <p className="text-[15px] text-[#1F2937] leading-[1.68]">
+                <p className="text-[15px] text-[#0F172A] leading-[1.68]">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
                 <div>
-                  <div className="text-[15px] font-bold text-[#1F2937]">{item.clientName}</div>
+                  <div className="text-[15px] font-bold text-[#0F172A]">{item.clientName}</div>
                   <div className="text-[13px] text-[#64748B]">
                     {item.company} — {item.location}
                   </div>

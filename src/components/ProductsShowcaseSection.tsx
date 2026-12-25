@@ -16,7 +16,7 @@ export default function ProductsShowcaseSection() {
           <div className="max-w-2xl space-y-3">
             <span className="ib-kicker ib-kicker-g">Ready-to-deploy products</span>
             <h2
-              className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+              className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
               style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
             >
               Pre-engineered software engines
@@ -44,23 +44,23 @@ export default function ProductsShowcaseSection() {
                   </span>
                 </div>
 
-                <h3 className="text-[20px] font-bold text-[#1F2937]">{prod.title}</h3>
-                <p className="text-[13.5px] font-semibold text-[#FF6B1A] mt-1">{prod.tagline}</p>
+                <h3 className="text-[20px] font-bold text-[#0F172A]">{prod.title}</h3>
+                <p className="text-[13.5px] font-semibold text-[#0B5FFF] mt-1">{prod.tagline}</p>
                 <p className="text-[14.5px] text-[#64748B] leading-[1.6] mt-2.5">{prod.description}</p>
 
                 <div className="grid grid-cols-2 gap-2.5 my-5 p-3.5 rounded-[12px] bg-[#F8FAFC] border border-[#E5E7EB]">
                   {prod.specs.map((s) => (
                     <div key={s.label}>
                       <div className="text-[11px] font-semibold text-[#64748B] uppercase">{s.label}</div>
-                      <div className="text-[14px] font-extrabold text-[#1F2937]">{s.value}</div>
+                      <div className="text-[14px] font-extrabold text-[#0F172A]">{s.value}</div>
                     </div>
                   ))}
                 </div>
 
                 <div className="space-y-2 pt-3 border-t border-[#F1F5F9]">
                   {prod.features.slice(0, 3).map((feat) => (
-                    <div key={feat} className="flex items-start gap-2 text-[13.5px] text-[#1F2937]">
-                      <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
+                    <div key={feat} className="flex items-start gap-2 text-[13.5px] text-[#0F172A]">
+                      <CheckCircle2 className="w-4 h-4 text-[#06B6D4] shrink-0 mt-0.5" />
                       <span className="line-clamp-2">{feat}</span>
                     </div>
                   ))}
@@ -71,14 +71,14 @@ export default function ProductsShowcaseSection() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <span className="text-[11px] font-semibold uppercase text-[#64748B] block">Starts At</span>
-                    <span className="text-[17px] font-extrabold text-[#1F2937]">{prod.pricingStart}</span>
+                    <span className="text-[17px] font-extrabold text-[#0F172A]">{prod.pricingStart}</span>
                   </div>
                   {prod.liveUrl && (
                     <a
                       href={prod.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#15803D] hover:underline"
+                      className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#0E7490] hover:underline"
                     >
                       <span>Live Site</span>
                       <ExternalLink className="w-3.5 h-3.5" />

@@ -11,7 +11,7 @@ export default function ProcessSection() {
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16 space-y-3">
           <span className="ib-kicker">How we work</span>
           <h2
-            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
             style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
           >
             A clear process from first call to growth
@@ -26,7 +26,7 @@ export default function ProcessSection() {
           {/* Desktop Gradient Connecting Line */}
           <div
             className="hidden lg:block absolute top-[28px] left-[7%] right-[7%] h-[3px] rounded-full"
-            style={{ background: 'linear-gradient(90deg, #FF6B1A 0%, #F59E0B 65%, #22C55E 100%)' }}
+            style={{ background: 'linear-gradient(90deg, #0B5FFF 0%, #2563EB 65%, #06B6D4 100%)' }}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-6 lg:gap-4 relative z-10">
@@ -40,14 +40,14 @@ export default function ProcessSection() {
                   <div
                     className={`w-[56px] h-[56px] rounded-full flex items-center justify-center text-[17px] font-extrabold shrink-0 bg-white border-2 shadow-sm ${
                       isFinal
-                        ? 'border-[#22C55E] !bg-[#E8F7F0] text-[#15803D]'
-                        : 'border-[#FF6B1A] text-[#FF6B1A]'
+                        ? 'border-[#06B6D4] !bg-[#ECFEFF] text-[#0E7490]'
+                        : 'border-[#0B5FFF] text-[#0B5FFF]'
                     }`}
                   >
                     {st.step}
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-[15.5px] font-bold text-[#1F2937] capitalize">
+                    <h3 className="text-[15.5px] font-bold text-[#0F172A] capitalize">
                       {st.name.toLowerCase()}
                     </h3>
                     <p className="text-[13px] text-[#64748B] leading-[1.55]">

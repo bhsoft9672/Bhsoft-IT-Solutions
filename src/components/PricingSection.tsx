@@ -65,7 +65,7 @@ export default function PricingSection() {
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
           <span className="ib-kicker">Packages</span>
           <h2
-            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
             style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
           >
             Flexible packages, honest quotes
@@ -82,24 +82,24 @@ export default function PricingSection() {
               key={tier.name}
               className={`relative rounded-[18px] bg-white p-6 flex flex-col justify-between transition-all ${
                 tier.recommended
-                  ? 'border-2 border-[#FF6B1A] shadow-[0_2px_4px_rgba(31,41,55,0.05),0_18px_42px_rgba(255,107,26,0.14)]'
-                  : 'border border-[#E5E7EB] shadow-[0_1px_2px_rgba(31,41,55,0.04)] hover:border-[#FFC9A8]'
+                  ? 'border-2 border-[#0B5FFF] shadow-[0_2px_4px_rgba(31,41,55,0.05),0_18px_42px_rgba(11, 95, 255,0.14)]'
+                  : 'border border-[#E5E7EB] shadow-[0_1px_2px_rgba(31,41,55,0.04)] hover:border-[#93C5FD]'
               }`}
             >
               {tier.recommended && (
-                <span className="absolute -top-3.5 left-5 px-3 py-1 rounded-full bg-[#FF6B1A] text-white text-[11.5px] font-bold shadow-sm">
+                <span className="absolute -top-3.5 left-5 px-3 py-1 rounded-full bg-[#0B5FFF] text-white text-[11.5px] font-bold shadow-sm">
                   Recommended
                 </span>
               )}
 
               <div>
-                <h3 className="text-[20px] font-bold text-[#1F2937]">{tier.name}</h3>
+                <h3 className="text-[20px] font-bold text-[#0F172A]">{tier.name}</h3>
                 <p className="text-[13.5px] text-[#64748B] leading-[1.55] mt-1.5 min-h-[42px]">
                   {tier.desc}
                 </p>
 
                 <div className="my-5 py-4 border-y border-[#E5E7EB]">
-                  <div className="text-[24px] font-extrabold text-[#1F2937] leading-tight">
+                  <div className="text-[24px] font-extrabold text-[#0F172A] leading-tight">
                     Custom quote
                   </div>
                   <div className="text-[12.5px] text-[#64748B] mt-0.5">
@@ -109,8 +109,8 @@ export default function PricingSection() {
 
                 <ul className="space-y-2.5">
                   {tier.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-[13.5px] text-[#1F2937]">
-                      <Check className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
+                    <li key={f} className="flex items-start gap-2.5 text-[13.5px] text-[#0F172A]">
+                      <Check className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
                       <span>{f}</span>
                     </li>
                   ))}

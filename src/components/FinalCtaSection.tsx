@@ -16,11 +16,11 @@ export default function FinalCtaSection() {
   return (
     <section className="py-12 sm:py-16 bg-white">
       <div className="ib-wrap">
-        <div className="relative rounded-[24px] bg-[#111827] text-white px-7 py-12 sm:px-14 sm:py-16 overflow-hidden">
+        <div className="relative rounded-[24px] bg-[#0B1120] text-white px-7 py-12 sm:px-14 sm:py-16 overflow-hidden">
           {/* Soft warm amber / green radial glow on the right */}
           <div
             className="absolute -top-24 -right-16 w-[440px] h-[440px] rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(255,107,26,0.28) 0%, rgba(34,197,94,0.16) 45%, transparent 72%)', filter: 'blur(40px)' }}
+            style={{ background: 'radial-gradient(circle, rgba(11, 95, 255,0.28) 0%, rgba(6, 182, 212,0.16) 45%, transparent 72%)', filter: 'blur(40px)' }}
           />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">

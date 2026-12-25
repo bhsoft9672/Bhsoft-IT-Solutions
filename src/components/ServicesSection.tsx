@@ -71,7 +71,7 @@ export default function ServicesSection() {
         <div className="max-w-2xl mb-12 sm:mb-14 space-y-3">
           <span className="ib-kicker">What we do</span>
           <h2
-            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
             style={{ fontSize: 'clamp(30px, 3.6vw, 48px)' }}
           >
             Everything you need to build &amp; grow online
@@ -95,14 +95,14 @@ export default function ServicesSection() {
                   <div
                     className={`w-11 h-11 rounded-[10px] flex items-center justify-center mb-5 ${
                       card.tone === 'or'
-                        ? 'bg-[#FFF4EC] text-[#FF6B1A]'
-                        : 'bg-[#E8F7F0] text-[#16A34A]'
+                        ? 'bg-[#EFF6FF] text-[#0B5FFF]'
+                        : 'bg-[#ECFEFF] text-[#0284C7]'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
 
-                  <h3 className="text-[20px] font-bold text-[#1F2937] tracking-[-0.01em] group-hover:text-[#FF6B1A] transition-colors">
+                  <h3 className="text-[20px] font-bold text-[#0F172A] tracking-[-0.01em] group-hover:text-[#0B5FFF] transition-colors">
                     {card.title}
                   </h3>
 
@@ -119,7 +119,7 @@ export default function ServicesSection() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#FF6B1A] group-hover:gap-2.5 transition-all">
+                <div className="mt-6 pt-4 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B5FFF] group-hover:gap-2.5 transition-all">
                   <span>Explore service</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>

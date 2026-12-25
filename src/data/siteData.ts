@@ -236,6 +236,62 @@ export interface ProjectItem {
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
+    slug: "novexabooks",
+    title: "NOVEXABOOKS",
+    subtitle: "Multi-Language Digital Publishing, Protected Flip-Book Reader & Video Vault",
+    industry: "Digital Publishing & E-Learning",
+    url: "https://novexabooks.com/",
+    servicesProvided: ["Custom Web Application", "Interactive Flip-Book Reader", "UPI/Card Checkout & Coupon Flow", "Protected Member Portal & Affiliate Club"],
+    techStack: ["Next.js", "React", "Tailwind CSS", "Cloudinary Stream", "Magic Link Auth", "UPI Payments"],
+    challenge: "Launching a paid digital playbook in India required preventing piracy/direct downloads while offering an engaging multi-language preview, frictionless UPI/card checkout, and an affiliate partner flow.",
+    solution: "BHSOFT engineered a luxury dark-editorial digital publishing platform featuring a 12-language browser flip-book reader with 3 free preview pages, a 2-step UPI/card checkout with GST breakdown and coupon support, instant protected member login across up to 3 devices, HD video briefings, and the Creator Club partner system.",
+    features: [
+      "Interactive multi-language flip-book reader supporting 12 Indian & global languages",
+      "Two-step checkout with GST calculation, coupon codes & shareable UPI/QR link",
+      "Protected browser reader & HD video vault (up to 3 devices, no download)",
+      "Bilingual EN / Hindi UI toggle with light/dark theme switcher",
+      "Creator Club affiliate program with 20% partner commission model",
+      "Newsletter signup, FAQ section & complete legal policy pages"
+    ],
+    architectureOverview: "Responsive Next.js digital press application combining secure magic-link/password session access, Cloudinary adaptive video streaming, and streamlined UPI/card checkout.",
+    result: "Delivered a live production digital publishing and partner growth platform actively serving readers across India.",
+    statusBadge: "Live Production Platform",
+    image: "/images/projects/novexabooks.webp",
+    stats: [
+      { label: "Languages", value: "12+" },
+      { label: "Free Preview", value: "3 Pages" },
+      { label: "Device Limit", value: "3 Devices" }
+    ]
+  },
+  {
+    slug: "dixit-charitable-trust",
+    title: "Dixit Charitable Trust, Mudeti",
+    subtitle: "Bilingual NGO Portal, Community Seva Showcase, Gallery & UPI Donation Platform",
+    industry: "NGO & Public Charitable Trust",
+    url: "https://www.dixitcharitabletrust.com/",
+    servicesProvided: ["NGO Website Development", "Bilingual EN/HI Interface", "Donation & 80G Guidance Flow", "Admin-Managed Events & Gallery"],
+    techStack: ["Next.js", "React", "Tailwind CSS", "Admin Dashboard", "WhatsApp Integration", "Google Maps"],
+    challenge: "A registered Public Charitable Trust in Mudeti, Gujarat needed a trustworthy bilingual digital presence to showcase community initiatives, Old Age Home & Dog Care programs, verified government registrations, and transparent direct donations.",
+    solution: "BHSOFT built a warm forest-green and cream bilingual (EN/Hindi) charitable trust platform featuring a 4-slide arch-framed hero carousel, dedicated cause pages across 6 seva pillars, verified legal credential cards (12A, 80G, CSR-1, NGO Darpan), admin-backed events and field gallery, FAQ, contact map, and direct WhatsApp & UPI donation guidance.",
+    features: [
+      "Bilingual English & Hindi navigation across all cause and program pages",
+      "Interactive 4-slide arch-framed hero carousel & field photography gallery",
+      "Dedicated pages for Education, Old Age Home, Dog Care & Social Welfare",
+      "Verified legal transparency section (Trust Reg., PAN, 12A, 80G, CSR-1, Darpan)",
+      "Direct UPI donation details with 80G receipt support via WhatsApp",
+      "Admin-managed events, announcements, volunteer form & embedded office map"
+    ],
+    architectureOverview: "Accessible bilingual web platform with dynamic admin content management for gallery and events, integrated map location, and floating WhatsApp support widget.",
+    result: "Established a transparent, live digital home connecting donors, volunteers, and community members with Dixit Charitable Trust, Mudeti.",
+    statusBadge: "Live Production Platform",
+    image: "/images/projects/dixit-charitable-trust.webp",
+    stats: [
+      { label: "Seva Pillars", value: "6" },
+      { label: "Languages", value: "EN / HI" },
+      { label: "Transparency", value: "12A & 80G" }
+    ]
+  },
+  {
     slug: "mairarug-com",
     title: "Maira Rugs",
     subtitle: "Global Luxury Handcrafted Rugs E-Commerce & Custom Rug Studio",

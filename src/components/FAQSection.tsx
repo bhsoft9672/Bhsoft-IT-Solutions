@@ -13,7 +13,7 @@ export default function FAQSection() {
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <span className="ib-kicker">FAQ</span>
           <h2
-            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
             style={{ fontSize: 'clamp(28px, 3.2vw, 42px)' }}
           >
             Frequently asked questions
@@ -30,7 +30,7 @@ export default function FAQSection() {
               <div
                 key={item.question}
                 className={`bg-white border rounded-[14px] overflow-hidden transition-colors ${
-                  isOpen ? 'border-[#FFC9A8]' : 'border-[#E5E7EB]'
+                  isOpen ? 'border-[#93C5FD]' : 'border-[#E5E7EB]'
                 }`}
               >
                 <button
@@ -39,12 +39,12 @@ export default function FAQSection() {
                   aria-expanded={isOpen}
                   className="w-full px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
-                  <span className="text-[15.5px] font-bold text-[#1F2937]">
+                  <span className="text-[15.5px] font-bold text-[#0F172A]">
                     {item.question}
                   </span>
                   <ChevronDown
                     className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#FF6B1A]' : 'text-[#64748B]'
+                      isOpen ? 'rotate-180 text-[#0B5FFF]' : 'text-[#64748B]'
                     }`}
                   />
                 </button>

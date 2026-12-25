@@ -22,10 +22,10 @@ import {
 
 export default function TrustBar() {
   const stats = [
-    { value: '10', suffix: '+', label: 'Core digital services', color: 'text-[#FF6B1A]' },
-    { value: '7', suffix: '+', label: 'Live platforms showcased', color: 'text-[#16A34A]' },
-    { value: '24/7', suffix: '', label: 'AI agent availability', color: 'text-[#FF6B1A]' },
-    { value: '98', suffix: '%', label: 'Speed-first target', color: 'text-[#16A34A]' },
+    { value: '10', suffix: '+', label: 'Core digital services', color: 'text-[#0B5FFF]' },
+    { value: '9', suffix: '+', label: 'Live platforms showcased', color: 'text-[#0284C7]' },
+    { value: '24/7', suffix: '', label: 'AI agent availability', color: 'text-[#0B5FFF]' },
+    { value: '98', suffix: '%', label: 'Speed-first target', color: 'text-[#0284C7]' },
   ];
 
   const row1 = [
@@ -55,9 +55,9 @@ export default function TrustBar() {
     return (
       <span
         key={key}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E5E7EB] text-[13.5px] font-semibold text-[#1F2937] shadow-[0_1px_2px_rgba(31,41,55,0.03)] whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E5E7EB] text-[13.5px] font-semibold text-[#0F172A] shadow-[0_1px_2px_rgba(31,41,55,0.03)] whitespace-nowrap shrink-0"
       >
-        <Icon className={`w-4 h-4 shrink-0 ${item.tone === 'or' ? 'text-[#FF6B1A]' : 'text-[#16A34A]'}`} />
+        <Icon className={`w-4 h-4 shrink-0 ${item.tone === 'or' ? 'text-[#0B5FFF]' : 'text-[#0284C7]'}`} />
         <span>{item.label}</span>
       </span>
     );
@@ -70,7 +70,7 @@ export default function TrustBar() {
         <div className="ib-wrap">
           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-8 lg:gap-10 items-center">
             <h2
-              className="font-bold text-[#1F2937] tracking-[-0.025em] leading-[1.25] max-w-md"
+              className="font-bold text-[#0F172A] tracking-[-0.025em] leading-[1.25] max-w-md"
               style={{ fontSize: 'clamp(21px, 2.2vw, 27px)' }}
             >
               Building digital systems for businesses that want to automate &amp; grow.
@@ -84,7 +84,7 @@ export default function TrustBar() {
                     idx % 2 === 1 ? 'border-l sm:border-l' : ''
                   }`}
                 >
-                  <div className="text-[32px] sm:text-[38px] font-extrabold text-[#1F2937] tracking-[-0.03em] leading-none">
+                  <div className="text-[32px] sm:text-[38px] font-extrabold text-[#0F172A] tracking-[-0.03em] leading-none">
                     {st.value}
                     <span className={st.color}>{st.suffix}</span>
                   </div>

@@ -6,13 +6,13 @@ export default function NotFound() {
   return (
     <main className="min-h-[75vh] flex items-center justify-center p-6 bg-[#F8FAFC]">
       <div className="text-center max-w-md space-y-5 bg-white border border-[#E5E7EB] rounded-[24px] p-10 shadow-[0_2px_4px_rgba(31,41,55,0.04),0_16px_40px_rgba(31,41,55,0.06)]">
-        <div className="w-16 h-16 mx-auto rounded-[16px] bg-[#FFF4EC] border border-[#FFE0CC] flex items-center justify-center text-[#FF6B1A]">
+        <div className="w-16 h-16 mx-auto rounded-[16px] bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#0B5FFF]">
           <SearchX className="w-8 h-8" />
         </div>
 
         <span className="ib-kicker">404 — Page not found</span>
 
-        <h1 className="text-[28px] font-extrabold text-[#1F2937] tracking-tight">
+        <h1 className="text-[28px] font-extrabold text-[#0F172A] tracking-tight">
           We couldn&apos;t find that page
         </h1>
 

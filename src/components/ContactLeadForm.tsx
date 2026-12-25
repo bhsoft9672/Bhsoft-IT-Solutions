@@ -82,10 +82,10 @@ export default function ContactLeadForm() {
         className="bg-white border border-[#E5E7EB] rounded-[24px] p-8 sm:p-10 text-center space-y-4"
         style={{ boxShadow: '0 2px 4px rgba(31,41,55,0.04), 0 16px 40px rgba(31,41,55,0.08)' }}
       >
-        <div className="w-16 h-16 mx-auto rounded-full bg-[#E8F7F0] text-[#16A34A] flex items-center justify-center">
+        <div className="w-16 h-16 mx-auto rounded-full bg-[#ECFEFF] text-[#0284C7] flex items-center justify-center">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h3 className="text-[24px] font-bold text-[#1F2937]">Thank you! Inquiry received.</h3>
+        <h3 className="text-[24px] font-bold text-[#0F172A]">Thank you! Inquiry received.</h3>
         <p className="text-[15.5px] text-[#64748B] max-w-md mx-auto">
           Our engineering team will review your requirements and get back to you within one working day.
         </p>
@@ -108,7 +108,7 @@ export default function ContactLeadForm() {
       style={{ boxShadow: '0 2px 4px rgba(31,41,55,0.04), 0 16px 40px rgba(31,41,55,0.08)' }}
     >
       <div className="mb-6">
-        <h2 className="text-[22px] font-bold text-[#1F2937]">Tell us about your project</h2>
+        <h2 className="text-[22px] font-bold text-[#0F172A]">Tell us about your project</h2>
         <p className="text-[14px] text-[#64748B] mt-1">
           Share your goals and we&apos;ll send a clear roadmap and quotation.
         </p>
@@ -117,7 +117,7 @@ export default function ContactLeadForm() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="cf-name" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+            <label htmlFor="cf-name" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
               Full Name *
             </label>
             <input
@@ -132,7 +132,7 @@ export default function ContactLeadForm() {
             />
           </div>
           <div>
-            <label htmlFor="cf-phone" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+            <label htmlFor="cf-phone" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
               Phone / WhatsApp *
             </label>
             <input
@@ -150,7 +150,7 @@ export default function ContactLeadForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="cf-email" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+            <label htmlFor="cf-email" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
               Business Email
             </label>
             <input
@@ -164,7 +164,7 @@ export default function ContactLeadForm() {
             />
           </div>
           <div>
-            <label htmlFor="cf-company" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+            <label htmlFor="cf-company" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
               Company Name
             </label>
             <input
@@ -181,7 +181,7 @@ export default function ContactLeadForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="cf-service" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+            <label htmlFor="cf-service" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
               Service Required
             </label>
             <select
@@ -203,7 +203,7 @@ export default function ContactLeadForm() {
             </select>
           </div>
           <div>
-            <label htmlFor="cf-budget" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+            <label htmlFor="cf-budget" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
               Estimated Budget
             </label>
             <select
@@ -223,7 +223,7 @@ export default function ContactLeadForm() {
         </div>
 
         <div>
-          <label htmlFor="cf-website" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+          <label htmlFor="cf-website" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
             Current Website (Optional)
           </label>
           <input
@@ -238,7 +238,7 @@ export default function ContactLeadForm() {
         </div>
 
         <div>
-          <label htmlFor="cf-message" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+          <label htmlFor="cf-message" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
             Project Details *
           </label>
           <textarea

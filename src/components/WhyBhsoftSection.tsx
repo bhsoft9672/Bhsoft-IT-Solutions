@@ -49,7 +49,7 @@ export default function WhyBhsoftSection() {
         <div className="max-w-2xl mb-12 space-y-3">
           <span className="ib-kicker">Why BHSOFT</span>
           <h2
-            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
             style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
           >
             Why businesses choose BHSOFT
@@ -60,9 +60,9 @@ export default function WhyBhsoftSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-2">
           {pillars.map((p) => (
             <div key={p.title} className="py-6 border-b border-[#E5E7EB] flex items-start gap-3.5">
-              <CheckCircle2 className="w-5 h-5 text-[#FF6B1A] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-[#0B5FFF] shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-[17px] font-bold text-[#1F2937]">{p.title}</h3>
+                <h3 className="text-[17px] font-bold text-[#0F172A]">{p.title}</h3>
                 <p className="text-[14.5px] text-[#64748B] leading-[1.6] mt-1">{p.desc}</p>
               </div>
             </div>

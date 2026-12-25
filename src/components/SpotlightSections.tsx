@@ -43,7 +43,7 @@ export function WebsiteSpotlightSection() {
           <div className="space-y-5">
             <span className="ib-kicker">Website development</span>
             <h2
-              className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+              className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
               style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
             >
               Websites built for business, not just for looks.
@@ -72,13 +72,13 @@ export function WebsiteSpotlightSection() {
                   <div
                     className={`w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 ${
                       item.tone === 'or'
-                        ? 'bg-[#FFF4EC] text-[#FF6B1A]'
-                        : 'bg-[#E8F7F0] text-[#16A34A]'
+                        ? 'bg-[#EFF6FF] text-[#0B5FFF]'
+                        : 'bg-[#ECFEFF] text-[#0284C7]'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-[15.5px] font-bold text-[#1F2937] group-hover:text-[#FF6B1A] transition-colors">
+                  <h3 className="text-[15.5px] font-bold text-[#0F172A] group-hover:text-[#0B5FFF] transition-colors">
                     {item.title}
                   </h3>
                 </Link>
@@ -109,18 +109,18 @@ export function EcommerceSpotlightSection() {
       <div className="ib-wrap">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Peach Container Framing Elevated Store Dashboard Mockup */}
-          <div className="bg-[#FFF4EC] border border-[#FFE0CC] rounded-[24px] p-5 sm:p-8 order-2 lg:order-1">
+          <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-[24px] p-5 sm:p-8 order-2 lg:order-1">
             <div
               className="bg-white border border-[#E5E7EB] rounded-[18px] p-5 sm:p-6 space-y-5"
               style={{ boxShadow: '0 2px 4px rgba(31,41,55,0.04), 0 16px 40px rgba(31,41,55,0.08)' }}
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-[15px] font-bold text-[#1F2937]">Store dashboard</div>
+                  <div className="text-[15px] font-bold text-[#0F172A]">Store dashboard</div>
                   <div className="text-[12px] text-[#64748B]">Direct orders • Zero aggregator fees</div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8F7F0] text-[#15803D] text-[11.5px] font-bold border border-[#C6EBD6]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFEFF] text-[#0E7490] text-[11.5px] font-bold border border-[#A5F3FC]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" />
                   Live
                 </span>
               </div>
@@ -128,9 +128,9 @@ export function EcommerceSpotlightSection() {
               {/* KPI Strip */}
               <div className="grid grid-cols-3 gap-2.5">
                 {[
-                  { label: 'Orders', value: '184', accent: 'text-[#1F2937]' },
-                  { label: 'Revenue', value: '₹3.2L', accent: 'text-[#16A34A]' },
-                  { label: 'Conv. rate', value: '3.4%', accent: 'text-[#FF6B1A]' },
+                  { label: 'Orders', value: '184', accent: 'text-[#0F172A]' },
+                  { label: 'Revenue', value: '₹3.2L', accent: 'text-[#0284C7]' },
+                  { label: 'Conv. rate', value: '3.4%', accent: 'text-[#0B5FFF]' },
                 ].map((k) => (
                   <div key={k.label} className="rounded-[12px] bg-[#F8FAFC] border border-[#E5E7EB] p-3">
                     <div className="text-[11px] font-medium text-[#64748B]">{k.label}</div>
@@ -142,20 +142,20 @@ export function EcommerceSpotlightSection() {
               {/* 3 Product Tiles */}
               <div className="grid grid-cols-3 gap-2.5">
                 {[
-                  { name: 'Handloom Rug', price: '₹12,900', bg: 'bg-[#FFF4EC]' },
-                  { name: 'Chef Combo', price: '₹649', bg: 'bg-[#E8F7F0]' },
+                  { name: 'Handloom Rug', price: '₹12,900', bg: 'bg-[#EFF6FF]' },
+                  { name: 'Chef Combo', price: '₹649', bg: 'bg-[#ECFEFF]' },
                   { name: 'Apparel Drop', price: '₹1,499', bg: 'bg-[#F1F5F9]' },
                 ].map((p) => (
                   <div key={p.name} className="rounded-[12px] border border-[#E5E7EB] p-2.5 space-y-2">
                     <div className={`h-14 rounded-[8px] ${p.bg}`} />
-                    <div className="text-[11.5px] font-bold text-[#1F2937] truncate">{p.name}</div>
+                    <div className="text-[11.5px] font-bold text-[#0F172A] truncate">{p.name}</div>
                     <div className="text-[11.5px] font-semibold text-[#64748B]">{p.price}</div>
                   </div>
                 ))}
               </div>
 
               {/* Full-width Orange Pay button */}
-              <div className="w-full py-2.5 rounded-[10px] bg-[#FF6B1A] text-white text-center text-[13.5px] font-bold shadow-[0_6px_16px_-6px_rgba(255,107,26,0.55)]">
+              <div className="w-full py-2.5 rounded-[10px] bg-[#0B5FFF] text-white text-center text-[13.5px] font-bold shadow-[0_6px_16px_-6px_rgba(11, 95, 255,0.55)]">
                 Pay with UPI • Confirm on WhatsApp
               </div>
             </div>
@@ -165,7 +165,7 @@ export function EcommerceSpotlightSection() {
           <div className="space-y-5 order-1 lg:order-2">
             <span className="ib-kicker ib-kicker-g">E-commerce</span>
             <h2
-              className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+              className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
               style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
             >
               Turn your products into a powerful online store
@@ -178,7 +178,7 @@ export function EcommerceSpotlightSection() {
             <div className="flex flex-wrap gap-2 pt-1">
               {chips.map((c) => (
                 <span key={c} className="ib-chip ib-chip-gr !py-1.5 !px-3 !text-[13px]">
-                  <Check className="w-3.5 h-3.5 text-[#16A34A]" />
+                  <Check className="w-3.5 h-3.5 text-[#0284C7]" />
                   {c}
                 </span>
               ))}
@@ -217,7 +217,7 @@ export function GrowthSpotlightSection() {
           <div className="space-y-5">
             <span className="ib-kicker ib-kicker-g">Growth &amp; automation</span>
             <h2
-              className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+              className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
               style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
             >
               More visibility. Faster replies. More growth.
@@ -228,8 +228,8 @@ export function GrowthSpotlightSection() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {items.map((item) => (
-                <div key={item} className="flex items-center gap-2.5 text-[14.5px] font-semibold text-[#1F2937]">
-                  <CheckCircle2 className="w-4.5 h-4.5 text-[#22C55E] shrink-0" />
+                <div key={item} className="flex items-center gap-2.5 text-[14.5px] font-semibold text-[#0F172A]">
+                  <CheckCircle2 className="w-4.5 h-4.5 text-[#06B6D4] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -252,10 +252,10 @@ export function GrowthSpotlightSection() {
               <div>
                 <div className="text-[14px] font-semibold text-[#64748B]">Organic + automated leads</div>
                 <div className="flex items-baseline gap-2.5 mt-1">
-                  <span className="text-[36px] font-extrabold text-[#1F2937] tracking-[-0.03em] leading-none">
+                  <span className="text-[36px] font-extrabold text-[#0F172A] tracking-[-0.03em] leading-none">
                     +212%
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#16A34A]">
+                  <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0284C7]">
                     <TrendingUp className="w-3.5 h-3.5" />
                     Illustrative 6-month trend
                   </span>
@@ -263,11 +263,11 @@ export function GrowthSpotlightSection() {
               </div>
               <div className="flex items-center gap-3 text-[12px] font-semibold text-[#64748B] shrink-0">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#06B6D4]" />
                   AI + SEO
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF6B1A]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0B5FFF]" />
                   Inbound
                 </span>
               </div>
@@ -287,8 +287,8 @@ export function GrowthSpotlightSection() {
                 />
                 <defs>
                   <linearGradient id="ibGreenFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#22C55E" />
-                    <stop offset="100%" stopColor="#22C55E" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#06B6D4" />
+                    <stop offset="100%" stopColor="#06B6D4" stopOpacity="0" />
                   </linearGradient>
                 </defs>
 
@@ -296,7 +296,7 @@ export function GrowthSpotlightSection() {
                 <path
                   d="M15,168 C90,152 140,126 215,104 C290,82 355,58 445,26"
                   fill="none"
-                  stroke="#22C55E"
+                  stroke="#06B6D4"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   className="ib-draw-line"
@@ -306,7 +306,7 @@ export function GrowthSpotlightSection() {
                 <path
                   d="M15,176 C95,166 155,148 230,130 C305,112 365,86 445,64"
                   fill="none"
-                  stroke="#FF6B1A"
+                  stroke="#0B5FFF"
                   strokeWidth="3"
                   strokeLinecap="round"
                   className="ib-draw-line"
@@ -314,8 +314,8 @@ export function GrowthSpotlightSection() {
                 />
 
                 {/* End Dots */}
-                <circle cx="445" cy="26" r="5.5" fill="#22C55E" stroke="#FFFFFF" strokeWidth="2.5" />
-                <circle cx="445" cy="64" r="5" fill="#FF6B1A" stroke="#FFFFFF" strokeWidth="2.5" />
+                <circle cx="445" cy="26" r="5.5" fill="#06B6D4" stroke="#FFFFFF" strokeWidth="2.5" />
+                <circle cx="445" cy="64" r="5" fill="#0B5FFF" stroke="#FFFFFF" strokeWidth="2.5" />
 
                 {/* Month Labels */}
                 {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((m, i) => (
@@ -356,11 +356,11 @@ export function CustomTechDarkSection() {
   ];
 
   return (
-    <section className="relative py-20 sm:py-28 bg-[#111827] text-white overflow-hidden">
+    <section className="relative py-20 sm:py-28 bg-[#0B1120] text-white overflow-hidden">
       <div className="ib-dark-grid absolute inset-0 pointer-events-none" />
       <div
         className="absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(255,107,26,0.22) 0%, transparent 65%)', filter: 'blur(50px)' }}
+        style={{ background: 'radial-gradient(circle, rgba(11, 95, 255,0.22) 0%, transparent 65%)', filter: 'blur(50px)' }}
       />
 
       <div className="ib-wrap relative z-10">
@@ -391,32 +391,32 @@ export function CustomTechDarkSection() {
               {pills.map((p) => (
                 <span
                   key={p}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A2230] border border-[#263041] text-[12.5px] font-semibold text-[#E2E8F0]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111A2E] border border-[#1E2D4A] text-[12.5px] font-semibold text-[#E2E8F0]"
                 >
-                  <Code2 className="w-3.5 h-3.5 text-[#FF6B1A]" />
+                  <Code2 className="w-3.5 h-3.5 text-[#0B5FFF]" />
                   {p}
                 </span>
               ))}
             </div>
 
-            <div className="rounded-[18px] bg-[#0B1120] border border-[#263041] overflow-hidden shadow-2xl">
-              <div className="flex items-center justify-between px-4 py-2.5 bg-[#1A2230] border-b border-[#263041] text-[12px] font-mono text-[#94A3B8]">
+            <div className="rounded-[18px] bg-[#0B1120] border border-[#1E2D4A] overflow-hidden shadow-2xl">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#111A2E] border-b border-[#1E2D4A] text-[12px] font-mono text-[#94A3B8]">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#06B6D4]" />
                   <span className="ml-2">workflow-engine.ts</span>
                 </div>
-                <span className="text-[#22C55E]">● Running</span>
+                <span className="text-[#06B6D4]">● Running</span>
               </div>
               <pre className="p-5 text-[13px] leading-[1.7] font-mono text-[#CBD5E1] overflow-x-auto">
                 <code>
                   <span className="text-[#64748B]">{'// Enquiry → AI Agent → CRM → WhatsApp'}</span>{'\n'}
-                  <span className="text-[#FF6B1A]">export async function</span> <span className="text-[#FBBF24]">handleLead</span>(req) {'{'}{'\n'}
-                  {'  '}<span className="text-[#FF6B1A]">const</span> intent = <span className="text-[#22C55E]">await</span> ai.<span className="text-[#60A5FA]">qualify</span>(req.message);{'\n'}
-                  {'  '}<span className="text-[#22C55E]">await</span> crm.<span className="text-[#60A5FA]">upsert</span>({'{'} ...req, score: intent.score {'}'});{'\n'}
-                  {'  '}<span className="text-[#22C55E]">await</span> whatsapp.<span className="text-[#60A5FA]">sendTemplate</span>(req.phone, <span className="text-[#86EFAC]">&apos;instant_reply&apos;</span>);{'\n'}
-                  {'  '}<span className="text-[#FF6B1A]">return</span> {'{'} status: <span className="text-[#86EFAC]">&apos;qualified&apos;</span>, latency: <span className="text-[#86EFAC]">&apos;0.9s&apos;</span> {'}'};{'\n'}
+                  <span className="text-[#0B5FFF]">export async function</span> <span className="text-[#FBBF24]">handleLead</span>(req) {'{'}{'\n'}
+                  {'  '}<span className="text-[#0B5FFF]">const</span> intent = <span className="text-[#06B6D4]">await</span> ai.<span className="text-[#60A5FA]">qualify</span>(req.message);{'\n'}
+                  {'  '}<span className="text-[#06B6D4]">await</span> crm.<span className="text-[#60A5FA]">upsert</span>({'{'} ...req, score: intent.score {'}'});{'\n'}
+                  {'  '}<span className="text-[#06B6D4]">await</span> whatsapp.<span className="text-[#60A5FA]">sendTemplate</span>(req.phone, <span className="text-[#86EFAC]">&apos;instant_reply&apos;</span>);{'\n'}
+                  {'  '}<span className="text-[#0B5FFF]">return</span> {'{'} status: <span className="text-[#86EFAC]">&apos;qualified&apos;</span>, latency: <span className="text-[#86EFAC]">&apos;0.9s&apos;</span> {'}'};{'\n'}
                   {'}'}
                 </code>
               </pre>
@@ -448,7 +448,7 @@ export function AutomationExpertiseSection() {
         <div className="max-w-2xl mb-12 space-y-3">
           <span className="ib-kicker">AI &amp; automation expertise</span>
           <h2
-            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
             style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
           >
             Automation without limitations
@@ -463,8 +463,8 @@ export function AutomationExpertiseSection() {
           <div className="space-y-7">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {capabilities.map((cap) => (
-                <div key={cap} className="flex items-center gap-2.5 text-[14.5px] font-semibold text-[#1F2937]">
-                  <CheckCircle2 className="w-4.5 h-4.5 text-[#22C55E] shrink-0" />
+                <div key={cap} className="flex items-center gap-2.5 text-[14.5px] font-semibold text-[#0F172A]">
+                  <CheckCircle2 className="w-4.5 h-4.5 text-[#06B6D4] shrink-0" />
                   <span>{cap}</span>
                 </div>
               ))}
@@ -479,19 +479,19 @@ export function AutomationExpertiseSection() {
 
           {/* Right Light Gray Card Framing Dark Code Snippet */}
           <div className="bg-[#F8FAFC] border border-[#E5E7EB] rounded-[24px] p-5 sm:p-7">
-            <div className="rounded-[16px] bg-[#111827] border border-[#263041] overflow-hidden shadow-lg">
-              <div className="px-4 py-2.5 bg-[#0B1120] border-b border-[#1F2937] text-[12px] font-mono text-[#94A3B8] flex items-center justify-between">
+            <div className="rounded-[16px] bg-[#0B1120] border border-[#1E2D4A] overflow-hidden shadow-lg">
+              <div className="px-4 py-2.5 bg-[#0B1120] border-b border-[#0F172A] text-[12px] font-mono text-[#94A3B8] flex items-center justify-between">
                 <span>voice-agent.config.ts</span>
-                <span className="text-[#FF6B1A]">v2.4</span>
+                <span className="text-[#0B5FFF]">v2.4</span>
               </div>
               <pre className="p-5 text-[12.5px] leading-[1.7] font-mono text-[#CBD5E1] overflow-x-auto">
                 <code>
                   <span className="text-[#64748B]">{'// BHSOFT Realtime Voice + WhatsApp Agent'}</span>{'\n'}
-                  <span className="text-[#FF6B1A]">export const</span> agentConfig = {'{'}{'\n'}
+                  <span className="text-[#0B5FFF]">export const</span> agentConfig = {'{'}{'\n'}
                   {'  '}languages: [<span className="text-[#86EFAC]">&apos;en-IN&apos;</span>, <span className="text-[#86EFAC]">&apos;hi-IN&apos;</span>],{'\n'}
                   {'  '}latencyTarget: <span className="text-[#86EFAC]">&apos;&lt; 580ms&apos;</span>,{'\n'}
-                  {'  '}calendarSync: <span className="text-[#22C55E]">true</span>,{'\n'}
-                  {'  '}whatsappConfirm: <span className="text-[#22C55E]">true</span>,{'\n'}
+                  {'  '}calendarSync: <span className="text-[#06B6D4]">true</span>,{'\n'}
+                  {'  '}whatsappConfirm: <span className="text-[#06B6D4]">true</span>,{'\n'}
                   {'  '}fallbackTransfer: <span className="text-[#86EFAC]">&apos;human_desk&apos;</span>,{'\n'}
                   {'}'};{'\n'}
                   <span className="text-[#64748B]">{'// Lighthouse: Performance 98 · SEO 100'}</span>
@@ -563,7 +563,7 @@ export function SolutionsGridSection() {
         <div className="max-w-2xl mb-12 space-y-3">
           <span className="ib-kicker ib-kicker-g">Solutions</span>
           <h2
-            className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+            className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
             style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
           >
             Solutions designed around your business
@@ -586,13 +586,13 @@ export function SolutionsGridSection() {
                   <div
                     className={`w-11 h-11 rounded-[10px] flex items-center justify-center mb-4 ${
                       s.tone === 'or'
-                        ? 'bg-[#FFF4EC] text-[#FF6B1A]'
-                        : 'bg-[#E8F7F0] text-[#16A34A]'
+                        ? 'bg-[#EFF6FF] text-[#0B5FFF]'
+                        : 'bg-[#ECFEFF] text-[#0284C7]'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-[18.5px] font-bold text-[#1F2937] group-hover:text-[#FF6B1A] transition-colors">
+                  <h3 className="text-[18.5px] font-bold text-[#0F172A] group-hover:text-[#0B5FFF] transition-colors">
                     {s.title}
                   </h3>
                   <p className="text-[14.5px] text-[#64748B] leading-[1.6] mt-2">
@@ -600,7 +600,7 @@ export function SolutionsGridSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#FF6B1A]">
+                <div className="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B5FFF]">
                   <span>Explore solution</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -610,20 +610,20 @@ export function SolutionsGridSection() {
           {/* Optional subtle promo card to balance 3x3 or keep clean */}
           <Link
             href="/trending-solutions"
-            className="rounded-[16px] bg-[#FFF4EC] border border-[#FFE0CC] p-6 flex flex-col justify-between hover:shadow-[0_16px_40px_rgba(31,41,55,0.08)] transition-all group"
+            className="rounded-[16px] bg-[#EFF6FF] border border-[#BFDBFE] p-6 flex flex-col justify-between hover:shadow-[0_16px_40px_rgba(31,41,55,0.08)] transition-all group"
           >
             <div>
-              <div className="w-11 h-11 rounded-[10px] bg-white border border-[#FFE0CC] text-[#FF6B1A] flex items-center justify-center mb-4">
+              <div className="w-11 h-11 rounded-[10px] bg-white border border-[#BFDBFE] text-[#0B5FFF] flex items-center justify-center mb-4">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <h3 className="text-[18.5px] font-bold text-[#1F2937]">
+              <h3 className="text-[18.5px] font-bold text-[#0F172A]">
                 Explore All 90+ Blueprints
               </h3>
               <p className="text-[14.5px] text-[#64748B] leading-[1.6] mt-2">
                 Browse ready-to-deploy on-demand, fintech, marketplace, and SaaS architecture blueprints.
               </p>
             </div>
-            <div className="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#C2410C]">
+            <div className="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#1D4ED8]">
               <span>View blueprints</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>

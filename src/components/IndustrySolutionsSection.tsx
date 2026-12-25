@@ -41,7 +41,7 @@ export default function IndustrySolutionsSection() {
           <div className="max-w-2xl space-y-3">
             <span className="ib-kicker">Industries</span>
             <h2
-              className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+              className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
               style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
             >
               Built for the way your sector works
@@ -70,13 +70,13 @@ export default function IndustrySolutionsSection() {
                   <div
                     className={`w-11 h-11 rounded-[10px] flex items-center justify-center mb-4 ${
                       ind.tone === 'or'
-                        ? 'bg-[#FFF4EC] text-[#FF6B1A]'
-                        : 'bg-[#E8F7F0] text-[#16A34A]'
+                        ? 'bg-[#EFF6FF] text-[#0B5FFF]'
+                        : 'bg-[#ECFEFF] text-[#0284C7]'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-[17.5px] font-bold text-[#1F2937] group-hover:text-[#FF6B1A] transition-colors">
+                  <h3 className="text-[17.5px] font-bold text-[#0F172A] group-hover:text-[#0B5FFF] transition-colors">
                     {ind.title}
                   </h3>
                   <p className="text-[14px] text-[#64748B] leading-[1.55] mt-1.5">
@@ -84,7 +84,7 @@ export default function IndustrySolutionsSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#FF6B1A]">
+                <div className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#0B5FFF]">
                   <span>View solution</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

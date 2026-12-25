@@ -82,7 +82,7 @@ export default function TrendingSolutionsSection() {
           <div className="space-y-3">
             <span className="ib-kicker">Turnkey software stacks</span>
             <h2
-              className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+              className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
               style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
             >
               Explore every blueprint
@@ -93,7 +93,7 @@ export default function TrendingSolutionsSection() {
           </div>
 
           <div className="text-[13px] font-semibold text-[#64748B] bg-white px-4 py-2 rounded-full border border-[#E5E7EB] self-start md:self-auto">
-            Showing <span className="text-[#FF6B1A] font-bold">{filteredBlueprints.length}</span> of 94 Blueprints
+            Showing <span className="text-[#0B5FFF] font-bold">{filteredBlueprints.length}</span> of 94 Blueprints
           </div>
         </div>
 
@@ -107,8 +107,8 @@ export default function TrendingSolutionsSection() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#FF6B1A] text-white shadow-[0_6px_18px_-6px_rgba(255,107,26,0.55)]'
-                    : 'bg-white text-[#1F2937] hover:border-[#FFC9A8] border border-[#E5E7EB]'
+                    ? 'bg-[#0B5FFF] text-white shadow-[0_6px_18px_-6px_rgba(11, 95, 255,0.55)]'
+                    : 'bg-white text-[#0F172A] hover:border-[#93C5FD] border border-[#E5E7EB]'
                 }`}
               >
                 <span>{cat.name}</span>
@@ -138,7 +138,7 @@ export default function TrendingSolutionsSection() {
                       {item.categoryBadge}
                     </span>
                     {item.popular && (
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#FF6B1A] text-white">
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#0B5FFF] text-white">
                         Popular
                       </span>
                     )}
@@ -160,7 +160,7 @@ export default function TrendingSolutionsSection() {
 
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-[16.5px] font-bold text-[#1F2937] group-hover:text-[#FF6B1A] transition-colors">
+                    <h3 className="text-[16.5px] font-bold text-[#0F172A] group-hover:text-[#0B5FFF] transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-[13.5px] text-[#64748B] mt-1.5 leading-relaxed line-clamp-3">
@@ -179,7 +179,7 @@ export default function TrendingSolutionsSection() {
                   <div className="mt-4 pt-3 border-t border-[#F1F5F9]">
                     <button
                       onClick={() => setActiveBlueprint(item)}
-                      className="w-full inline-flex items-center justify-between text-[13.5px] font-semibold text-[#FF6B1A] hover:text-[#E85A0C] transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-between text-[13.5px] font-semibold text-[#0B5FFF] hover:text-[#0849CC] transition-colors cursor-pointer"
                     >
                       <span>View blueprint</span>
                       <ArrowRight className="w-4 h-4" />
@@ -192,10 +192,10 @@ export default function TrendingSolutionsSection() {
         </div>
 
         {/* Bottom CTA Bar */}
-        <div className="mt-14 p-7 sm:p-9 rounded-[24px] bg-[#FFF4EC] border border-[#FFE0CC] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mt-14 p-7 sm:p-9 rounded-[24px] bg-[#EFF6FF] border border-[#BFDBFE] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <span className="ib-kicker mb-2">Need a custom architecture?</span>
-            <h3 className="text-[22px] sm:text-[26px] font-bold text-[#1F2937]">
+            <h3 className="text-[22px] sm:text-[26px] font-bold text-[#0F172A]">
               Can&apos;t find your exact industry blueprint?
             </h3>
             <p className="text-[14.5px] text-[#64748B] mt-1 max-w-xl">
@@ -226,7 +226,7 @@ export default function TrendingSolutionsSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="blueprint-modal-title"
-          className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-[#111827]/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-[#0B1120]/70 backdrop-blur-sm"
         >
           <div className="relative w-full max-w-2xl bg-white rounded-[24px] border border-[#E5E7EB] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             <div className={`p-6 bg-gradient-to-r ${activeBlueprint.gradient} text-white flex items-center justify-between`}>
@@ -253,7 +253,7 @@ export default function TrendingSolutionsSection() {
 
             <div className="p-6 overflow-y-auto space-y-6 flex-1 bg-white">
               <div>
-                <h4 className="text-[12px] font-bold text-[#FF6B1A] uppercase tracking-wider mb-2">
+                <h4 className="text-[12px] font-bold text-[#0B5FFF] uppercase tracking-wider mb-2">
                   Architecture Overview
                 </h4>
                 <p className="text-[15px] text-[#64748B] leading-relaxed">
@@ -262,13 +262,13 @@ export default function TrendingSolutionsSection() {
               </div>
 
               <div>
-                <h4 className="text-[12px] font-bold text-[#16A34A] uppercase tracking-wider mb-3">
+                <h4 className="text-[12px] font-bold text-[#0284C7] uppercase tracking-wider mb-3">
                   Key Modules &amp; Capabilities Included
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {activeBlueprint.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2 p-3 rounded-[12px] bg-[#F8FAFC] border border-[#E5E7EB] text-[13.5px] text-[#1F2937]">
-                      <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2 p-3 rounded-[12px] bg-[#F8FAFC] border border-[#E5E7EB] text-[13.5px] text-[#0F172A]">
+                      <CheckCircle2 className="w-4 h-4 text-[#06B6D4] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -276,7 +276,7 @@ export default function TrendingSolutionsSection() {
               </div>
 
               <div>
-                <h4 className="text-[12px] font-bold text-[#1F2937] uppercase tracking-wider mb-2">
+                <h4 className="text-[12px] font-bold text-[#0F172A] uppercase tracking-wider mb-2">
                   Production Technology Stack
                 </h4>
                 <div className="flex flex-wrap gap-2">

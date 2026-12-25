@@ -6,7 +6,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { PROJECTS_DATA } from '@/data/siteData';
 
 export default function SelectedWorkSection() {
-  const featured = PROJECTS_DATA.slice(0, 6);
+  const featured = PROJECTS_DATA;
 
   return (
     <section id="work" className="py-20 sm:py-28 bg-white">
@@ -16,7 +16,7 @@ export default function SelectedWorkSection() {
           <div className="max-w-xl space-y-3">
             <span className="ib-kicker">Our work</span>
             <h2
-              className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+              className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
               style={{ fontSize: 'clamp(30px, 3.4vw, 46px)' }}
             >
               Recent projects
@@ -35,7 +35,7 @@ export default function SelectedWorkSection() {
         {/* 3-Column Portfolio Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((proj, idx) => {
-            const toneBg = idx % 3 === 0 ? 'bg-[#FFF4EC]' : idx % 3 === 1 ? 'bg-[#E8F7F0]' : 'bg-[#F8FAFC]';
+            const toneBg = idx % 3 === 0 ? 'bg-[#EFF6FF]' : idx % 3 === 1 ? 'bg-[#ECFEFF]' : 'bg-[#F8FAFC]';
             return (
               <div key={proj.slug} className="ib-card overflow-hidden flex flex-col justify-between group">
                 <div>
@@ -50,7 +50,7 @@ export default function SelectedWorkSection() {
                         className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                       />
                     </div>
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 border border-[#E5E7EB] text-[11px] font-bold text-[#1F2937] shadow-xs">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 border border-[#E5E7EB] text-[11px] font-bold text-[#0F172A] shadow-xs">
                       {proj.statusBadge.includes('Live') ? 'Live Project' : 'Production'}
                     </span>
                   </div>
@@ -62,7 +62,7 @@ export default function SelectedWorkSection() {
                       <span className="ib-chip">{proj.techStack[0]}</span>
                     </div>
 
-                    <h3 className="text-[19px] font-bold text-[#1F2937] group-hover:text-[#FF6B1A] transition-colors">
+                    <h3 className="text-[19px] font-bold text-[#0F172A] group-hover:text-[#0B5FFF] transition-colors">
                       {proj.title}
                     </h3>
 
@@ -76,7 +76,7 @@ export default function SelectedWorkSection() {
                 <div className="px-6 pb-5 pt-3 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
                   <Link
                     href={`/projects/${proj.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#FF6B1A] hover:text-[#E85A0C] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B5FFF] hover:text-[#0849CC] transition-colors"
                   >
                     <span>View case study</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -87,7 +87,7 @@ export default function SelectedWorkSection() {
                       href={proj.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#15803D] hover:underline"
+                      className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0E7490] hover:underline"
                     >
                       <span>Live site</span>
                       <ExternalLink className="w-3.5 h-3.5" />

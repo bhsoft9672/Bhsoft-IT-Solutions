@@ -43,11 +43,11 @@ export default function HeroSection() {
       {/* Warm Peach & Soft Mint Radial Glow Blobs */}
       <div
         className="absolute -top-24 right-[8%] w-[460px] h-[460px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(255,107,26,0.16) 0%, transparent 70%)', filter: 'blur(40px)' }}
+        style={{ background: 'radial-gradient(circle, rgba(11, 95, 255,0.16) 0%, transparent 70%)', filter: 'blur(40px)' }}
       />
       <div
         className="absolute bottom-[-80px] right-[24%] w-[420px] h-[420px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(34,197,94,0.14) 0%, transparent 70%)', filter: 'blur(40px)' }}
+        style={{ background: 'radial-gradient(circle, rgba(6, 182, 212,0.14) 0%, transparent 70%)', filter: 'blur(40px)' }}
       />
 
       <div className="ib-wrap relative z-10">
@@ -55,14 +55,14 @@ export default function HeroSection() {
           {/* LEFT COLUMN */}
           <div className="space-y-6">
             {/* Pill Badge with Pulsing Green Dot */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E7EB] text-[13.5px] font-semibold text-[#1F2937] shadow-[0_2px_10px_rgba(31,41,55,0.04)]">
-              <span className="w-2 h-2 rounded-full bg-[#22C55E] ib-dot-pulse" />
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E7EB] text-[13.5px] font-semibold text-[#0F172A] shadow-[0_2px_10px_rgba(31,41,55,0.04)]">
+              <span className="w-2 h-2 rounded-full bg-[#06B6D4] ib-dot-pulse" />
               <span>Websites • AI Agents • Automation</span>
             </div>
 
             {/* Bold 3-line H1 */}
             <h1
-              className="font-extrabold text-[#1F2937] tracking-[-0.035em] leading-[1.05]"
+              className="font-extrabold text-[#0F172A] tracking-[-0.035em] leading-[1.05]"
               style={{ fontSize: 'clamp(38px, 5vw, 68px)' }}
             >
               Transforming Ideas Into{' '}
@@ -70,9 +70,9 @@ export default function HeroSection() {
             </h1>
 
             {/* Typewriter Line */}
-            <div className="text-[19px] sm:text-[22px] font-semibold text-[#1F2937] min-h-[34px]">
+            <div className="text-[19px] sm:text-[22px] font-semibold text-[#0F172A] min-h-[34px]">
               <span>We build </span>
-              <span className="text-[#FF6B1A] border-b-[2.5px] border-[#FF6B1A]/60 pb-0.5">
+              <span className="text-[#0B5FFF] border-b-[2.5px] border-[#0B5FFF]/60 pb-0.5">
                 {text}
               </span>
               <span className="ib-cursor" aria-hidden="true" />
@@ -96,22 +96,22 @@ export default function HeroSection() {
 
             {/* Trust Micro Note */}
             <div className="flex items-center gap-2 text-[14px] font-medium text-[#64748B]">
-              <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#06B6D4] shrink-0" />
               <span>Free Consultation • Clear Quote • No Obligation</span>
             </div>
 
             {/* Dashed Divider + 3 Micro-Badges */}
-            <div className="pt-5 border-t border-dashed border-[#E5E7EB] max-w-[520px] flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13.5px] font-semibold text-[#1F2937]">
+            <div className="pt-5 border-t border-dashed border-[#E5E7EB] max-w-[520px] flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13.5px] font-semibold text-[#0F172A]">
               <span className="inline-flex items-center gap-1.5">
-                <Zap className="w-4 h-4 text-[#16A34A]" />
+                <Zap className="w-4 h-4 text-[#0284C7]" />
                 Speed-optimised
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Search className="w-4 h-4 text-[#16A34A]" />
+                <Search className="w-4 h-4 text-[#0284C7]" />
                 SEO-ready
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
+                <ShieldCheck className="w-4 h-4 text-[#0284C7]" />
                 Secure builds
               </span>
             </div>
@@ -134,8 +134,8 @@ export default function HeroSection() {
                 <div className="flex-1 bg-white border border-[#E5E7EB] rounded-full px-3 py-1 text-[11px] font-mono text-[#64748B] truncate max-w-[230px]">
                   bhsoft.solutions
                 </div>
-                <span className="ml-auto hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#111827] text-white text-[10.5px] font-semibold">
-                  <Check className="w-3 h-3 text-[#22C55E]" />
+                <span className="ml-auto hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0B1120] text-white text-[10.5px] font-semibold">
+                  <Check className="w-3 h-3 text-[#06B6D4]" />
                   Live · 0.6s
                 </span>
               </div>
@@ -144,15 +144,15 @@ export default function HeroSection() {
               <div className="p-5 sm:p-6 bg-white space-y-5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-[8px] bg-[#FFF4EC] border border-[#FFE0CC] flex items-center justify-center text-[11px] font-extrabold text-[#FF6B1A]">
+                    <div className="w-7 h-7 rounded-[8px] bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[11px] font-extrabold text-[#0B5FFF]">
                       BH
                     </div>
-                    <div className="h-2.5 w-20 rounded-full bg-[#1F2937]/15" />
+                    <div className="h-2.5 w-20 rounded-full bg-[#0F172A]/15" />
                   </div>
                   <div className="flex items-center gap-2.5">
                     <div className="h-2 w-10 rounded-full bg-[#E5E7EB]" />
                     <div className="h-2 w-10 rounded-full bg-[#E5E7EB]" />
-                    <div className="h-6 px-3 rounded-[7px] bg-[#FF6B1A] text-white text-[10px] font-bold flex items-center">
+                    <div className="h-6 px-3 rounded-[7px] bg-[#0B5FFF] text-white text-[10px] font-bold flex items-center">
                       Get Quote
                     </div>
                   </div>
@@ -161,35 +161,35 @@ export default function HeroSection() {
                 {/* Inner Mini Hero */}
                 <div className="grid grid-cols-[1.2fr_1fr] gap-4 pt-1">
                   <div className="space-y-2.5">
-                    <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E8F7F0] text-[#15803D] text-[10px] font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+                    <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ECFEFF] text-[#0E7490] text-[10px] font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" />
                       AI Pipeline Active
                     </div>
-                    <div className="h-4 w-full rounded bg-[#1F2937]/90" />
-                    <div className="h-4 w-4/5 rounded bg-[#FF6B1A]/85" />
+                    <div className="h-4 w-full rounded bg-[#0F172A]/90" />
+                    <div className="h-4 w-4/5 rounded bg-[#0B5FFF]/85" />
                     <div className="space-y-1.5 pt-1">
                       <div className="h-2 w-full rounded-full bg-[#E5E7EB]" />
                       <div className="h-2 w-5/6 rounded-full bg-[#E5E7EB]" />
                     </div>
                     <div className="pt-2 flex items-center gap-2">
-                      <span className="h-7 px-3 rounded-[7px] bg-[#FF6B1A] text-white text-[10px] font-bold inline-flex items-center">
+                      <span className="h-7 px-3 rounded-[7px] bg-[#0B5FFF] text-white text-[10px] font-bold inline-flex items-center">
                         Book Demo →
                       </span>
-                      <span className="h-7 px-3 rounded-[7px] border border-[#E5E7EB] text-[#1F2937] text-[10px] font-semibold inline-flex items-center">
+                      <span className="h-7 px-3 rounded-[7px] border border-[#E5E7EB] text-[#0F172A] text-[10px] font-semibold inline-flex items-center">
                         View Work
                       </span>
                     </div>
                   </div>
 
                   {/* Mini Stat Tiles */}
-                  <div className="rounded-[12px] bg-[#FFF4EC]/75 border border-[#FFE0CC] p-3 flex flex-col justify-between gap-2">
+                  <div className="rounded-[12px] bg-[#EFF6FF]/75 border border-[#BFDBFE] p-3 flex flex-col justify-between gap-2">
                     <div className="bg-white rounded-[8px] border border-[#E5E7EB] p-2.5">
                       <div className="text-[10px] text-[#64748B] font-medium">Lead Reply</div>
-                      <div className="text-[15px] font-extrabold text-[#1F2937]">&lt; 3 sec</div>
+                      <div className="text-[15px] font-extrabold text-[#0F172A]">&lt; 3 sec</div>
                     </div>
                     <div className="bg-white rounded-[8px] border border-[#E5E7EB] p-2.5">
                       <div className="text-[10px] text-[#64748B] font-medium">Workflow Sync</div>
-                      <div className="text-[15px] font-extrabold text-[#16A34A]">24/7 Auto</div>
+                      <div className="text-[15px] font-extrabold text-[#0284C7]">24/7 Auto</div>
                     </div>
                   </div>
                 </div>
@@ -198,8 +198,8 @@ export default function HeroSection() {
                 <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-[#F1F5F9]">
                   {['Next.js', 'Voice AI', 'WhatsApp'].map((label, idx) => (
                     <div key={label} className="rounded-[10px] bg-[#F8FAFC] border border-[#E5E7EB] p-2.5 text-center">
-                      <div className={`w-6 h-6 mx-auto rounded-[6px] mb-1.5 ${idx === 1 ? 'bg-[#E8F7F0]' : 'bg-[#FFF4EC]'}`} />
-                      <div className="text-[11px] font-bold text-[#1F2937]">{label}</div>
+                      <div className={`w-6 h-6 mx-auto rounded-[6px] mb-1.5 ${idx === 1 ? 'bg-[#ECFEFF]' : 'bg-[#EFF6FF]'}`} />
+                      <div className="text-[11px] font-bold text-[#0F172A]">{label}</div>
                     </div>
                   ))}
                 </div>
@@ -208,19 +208,19 @@ export default function HeroSection() {
 
             {/* Floating Dark Code Card (Bottom-Left) */}
             <div
-              className="hidden sm:block absolute -left-6 -bottom-1 w-[250px] bg-[#111827] border border-[#263041] rounded-[14px] overflow-hidden ib-float"
+              className="hidden sm:block absolute -left-6 -bottom-1 w-[250px] bg-[#0B1120] border border-[#1E2D4A] rounded-[14px] overflow-hidden ib-float"
               style={{ boxShadow: '0 20px 45px -15px rgba(17,24,39,0.5)' }}
             >
-              <div className="flex items-center justify-between px-3 py-2 bg-[#0B1120] border-b border-[#1F2937] text-[10.5px] font-mono text-[#94A3B8]">
+              <div className="flex items-center justify-between px-3 py-2 bg-[#0B1120] border-b border-[#0F172A] text-[10.5px] font-mono text-[#94A3B8]">
                 <span>agent.ts</span>
-                <span className="text-[#22C55E]">● active</span>
+                <span className="text-[#06B6D4]">● active</span>
               </div>
               <pre className="p-3.5 text-[11px] leading-[1.6] font-mono text-[#CBD5E1] overflow-hidden">
                 <code>
                   <span className="text-[#94A3B8]">{'// Auto-qualify lead'}</span>{'\n'}
-                  <span className="text-[#FF6B1A]">const</span> reply = <span className="text-[#22C55E]">await</span> ai.<span className="text-[#FBBF24]">run</span>({'\n'}
+                  <span className="text-[#0B5FFF]">const</span> reply = <span className="text-[#06B6D4]">await</span> ai.<span className="text-[#FBBF24]">run</span>({'\n'}
                   {'  '}channel: <span className="text-[#86EFAC]">&apos;whatsapp&apos;</span>,{'\n'}
-                  {'  '}theme: <span className="text-[#86EFAC]">&apos;#FF6B1A&apos;</span>{'\n'}
+                  {'  '}theme: <span className="text-[#86EFAC]">&apos;#0B5FFF&apos;</span>{'\n'}
                   );
                 </code>
               </pre>
@@ -236,15 +236,15 @@ export default function HeroSection() {
               }}
             >
               <div className="flex items-center gap-2 text-[11px] font-semibold text-[#64748B]">
-                <TrendingUp className="w-3.5 h-3.5 text-[#16A34A]" />
+                <TrendingUp className="w-3.5 h-3.5 text-[#0284C7]" />
                 <span>Google ranking</span>
               </div>
               <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="text-[22px] font-extrabold text-[#1F2937] leading-none">#3</span>
-                <span className="text-[11.5px] font-semibold text-[#16A34A]">from #27</span>
+                <span className="text-[22px] font-extrabold text-[#0F172A] leading-none">#3</span>
+                <span className="text-[11.5px] font-semibold text-[#0284C7]">from #27</span>
               </div>
-              <div className="mt-2 h-1.5 w-full rounded-full bg-[#E8F7F0] overflow-hidden">
-                <div className="h-full w-[82%] rounded-full bg-[#22C55E]" />
+              <div className="mt-2 h-1.5 w-full rounded-full bg-[#ECFEFF] overflow-hidden">
+                <div className="h-full w-[82%] rounded-full bg-[#06B6D4]" />
               </div>
             </div>
 
@@ -258,22 +258,22 @@ export default function HeroSection() {
                   <path
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     fill="none"
-                    stroke="#E8F7F0"
+                    stroke="#ECFEFF"
                     strokeWidth="3.5"
                   />
                   <path
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     fill="none"
-                    stroke="#22C55E"
+                    stroke="#06B6D4"
                     strokeWidth="3.5"
                     strokeDasharray="98, 100"
                     strokeLinecap="round"
                   />
                 </svg>
-                <span className="absolute text-[12px] font-extrabold text-[#15803D]">98</span>
+                <span className="absolute text-[12px] font-extrabold text-[#0E7490]">98</span>
               </div>
               <div className="leading-tight">
-                <div className="text-[12.5px] font-bold text-[#1F2937]">Performance</div>
+                <div className="text-[12.5px] font-bold text-[#0F172A]">Performance</div>
                 <div className="text-[11px] text-[#64748B]">Core Web Vitals</div>
               </div>
             </div>

@@ -175,7 +175,7 @@ export default function WhatsAppFloating() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll back to top"
-          className="w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#1F2937] hover:border-[#FF6B1A] hover:text-[#FF6B1A] flex items-center justify-center shadow-[0_4px_16px_rgba(31,41,55,0.08)] transition-all cursor-pointer mr-1.5"
+          className="w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#0F172A] hover:border-[#0B5FFF] hover:text-[#0B5FFF] flex items-center justify-center shadow-[0_4px_16px_rgba(15,23,42,0.08)] transition-all cursor-pointer mr-1.5"
         >
           <ChevronUp className="w-4 h-4" />
         </button>
@@ -194,7 +194,7 @@ export default function WhatsAppFloating() {
           >
             <MessageSquare className="w-6 h-6 fill-white text-white" />
             {hasUnread && (
-              <span className="absolute top-0.5 right-0.5 w-3 h-3 bg-[#FF6B1A] rounded-full border-2 border-white" />
+              <span className="absolute top-0.5 right-0.5 w-3 h-3 bg-[#0B5FFF] rounded-full border-2 border-white" />
             )}
           </button>
         </div>

@@ -74,7 +74,7 @@ export default function AuditSection() {
         <div
           className="rounded-[24px] border border-[#E5E7EB] p-6 sm:p-10 lg:p-14"
           style={{
-            background: 'linear-gradient(110deg, #FFF4EC 0%, #FFFFFF 48%, #E8F7F0 100%)',
+            background: 'linear-gradient(110deg, #EFF6FF 0%, #FFFFFF 48%, #ECFEFF 100%)',
           }}
         >
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.08fr] gap-10 lg:gap-14 items-center">
@@ -83,7 +83,7 @@ export default function AuditSection() {
               <div className="space-y-3">
                 <span className="ib-kicker ib-kicker-g">Free website audit</span>
                 <h2
-                  className="font-bold text-[#1F2937] tracking-[-0.03em] leading-[1.14]"
+                  className="font-bold text-[#0F172A] tracking-[-0.03em] leading-[1.14]"
                   style={{ fontSize: 'clamp(28px, 3.2vw, 42px)' }}
                 >
                   Not sure what&apos;s holding your website back?
@@ -98,11 +98,11 @@ export default function AuditSection() {
                   const Icon = b.icon;
                   return (
                     <div key={b.label} className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-[10px] bg-white border border-[#FFE0CC] text-[#FF6B1A] flex items-center justify-center shrink-0 shadow-xs">
+                      <div className="w-10 h-10 rounded-[10px] bg-white border border-[#BFDBFE] text-[#0B5FFF] flex items-center justify-center shrink-0 shadow-xs">
                         <Icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <div className="text-[15.5px] font-bold text-[#1F2937]">{b.label}</div>
+                        <div className="text-[15.5px] font-bold text-[#0F172A]">{b.label}</div>
                         <div className="text-[13.5px] text-[#64748B]">{b.desc}</div>
                       </div>
                     </div>
@@ -118,10 +118,10 @@ export default function AuditSection() {
             >
               {status === 'success' ? (
                 <div className="py-10 text-center space-y-4">
-                  <div className="w-14 h-14 mx-auto rounded-full bg-[#E8F7F0] text-[#16A34A] flex items-center justify-center">
+                  <div className="w-14 h-14 mx-auto rounded-full bg-[#ECFEFF] text-[#0284C7] flex items-center justify-center">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-[22px] font-bold text-[#1F2937]">Audit Request Received!</h3>
+                  <h3 className="text-[22px] font-bold text-[#0F172A]">Audit Request Received!</h3>
                   <p className="text-[15px] text-[#64748B] max-w-sm mx-auto">
                     Thank you! Our team will review your website and reply within one working day with practical recommendations.
                   </p>
@@ -137,7 +137,7 @@ export default function AuditSection() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="audit-name" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+                      <label htmlFor="audit-name" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
                         Name *
                       </label>
                       <input
@@ -151,7 +151,7 @@ export default function AuditSection() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="audit-email" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+                      <label htmlFor="audit-email" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
                         Email *
                       </label>
                       <input
@@ -168,7 +168,7 @@ export default function AuditSection() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="audit-phone" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+                      <label htmlFor="audit-phone" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
                         Phone / WhatsApp *
                       </label>
                       <input
@@ -182,7 +182,7 @@ export default function AuditSection() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="audit-url" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+                      <label htmlFor="audit-url" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
                         Website URL
                       </label>
                       <input
@@ -197,7 +197,7 @@ export default function AuditSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="audit-type" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+                    <label htmlFor="audit-type" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
                       Business type *
                     </label>
                     <select
@@ -219,7 +219,7 @@ export default function AuditSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="audit-msg" className="block text-[13px] font-semibold text-[#1F2937] mb-1.5">
+                    <label htmlFor="audit-msg" className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
                       What would you like reviewed?
                     </label>
                     <textarea

@@ -158,13 +158,13 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top thin scroll-progress bar (#FF6B1A -> #22C55E) */}
+      {/* Top thin scroll-progress bar (#0B5FFF -> #06B6D4) */}
       <div className="fixed top-0 left-0 right-0 z-[120] h-[3px] bg-transparent pointer-events-none">
         <div
           className="h-full transition-[width] duration-75 ease-out"
           style={{
             width: `${progress}%`,
-            background: 'linear-gradient(90deg, #FF6B1A 0%, #F59E0B 50%, #22C55E 100%)',
+            background: 'linear-gradient(90deg, #0B5FFF 0%, #2563EB 50%, #06B6D4 100%)',
           }}
         />
       </div>
@@ -188,18 +188,19 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-[19px] font-extrabold tracking-tight text-[#FF6B1A]">
-                {brandShort}
+              <span className="text-[19px] font-extrabold tracking-tight">
+                <span className="text-[#334155]">BH</span>
+                <span className="text-[#0B5FFF]">SOFT</span>
               </span>
-              <span className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#16A34A] mt-0.5">
+              <span className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#0284C7] mt-0.5">
                 IT SOLUTIONS
               </span>
             </div>
           </Link>
 
           {/* Center: Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-[15px] font-medium text-[#1F2937]">
-            <Link href="/" className="hover:text-[#FF6B1A] transition-colors">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-[15px] font-medium text-[#0F172A]">
+            <Link href="/" className="hover:text-[#0B5FFF] transition-colors">
               Home
             </Link>
 
@@ -213,28 +214,28 @@ export default function Navbar() {
                 onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
                 aria-expanded={openMenu === 'services'}
                 className={`inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${
-                  openMenu === 'services' ? 'text-[#FF6B1A]' : 'hover:text-[#FF6B1A]'
+                  openMenu === 'services' ? 'text-[#0B5FFF]' : 'hover:text-[#0B5FFF]'
                 }`}
               >
                 <span>Services</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    openMenu === 'services' ? 'rotate-180 text-[#FF6B1A]' : 'text-[#64748B]'
+                    openMenu === 'services' ? 'rotate-180 text-[#0B5FFF]' : 'text-[#64748B]'
                   }`}
                 />
               </button>
             </div>
 
-            <Link href="/#solutions" className="hover:text-[#FF6B1A] transition-colors">
+            <Link href="/#solutions" className="hover:text-[#0B5FFF] transition-colors">
               Solutions
             </Link>
-            <Link href="/#industries" className="hover:text-[#FF6B1A] transition-colors">
+            <Link href="/#industries" className="hover:text-[#0B5FFF] transition-colors">
               Industries
             </Link>
-            <Link href="/projects" className="hover:text-[#FF6B1A] transition-colors">
+            <Link href="/projects" className="hover:text-[#0B5FFF] transition-colors">
               Work
             </Link>
-            <Link href="/about" className="hover:text-[#FF6B1A] transition-colors">
+            <Link href="/about" className="hover:text-[#0B5FFF] transition-colors">
               About
             </Link>
 
@@ -248,13 +249,13 @@ export default function Navbar() {
                 onClick={() => setOpenMenu(openMenu === 'resources' ? null : 'resources')}
                 aria-expanded={openMenu === 'resources'}
                 className={`inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${
-                  openMenu === 'resources' ? 'text-[#FF6B1A]' : 'hover:text-[#FF6B1A]'
+                  openMenu === 'resources' ? 'text-[#0B5FFF]' : 'hover:text-[#0B5FFF]'
                 }`}
               >
                 <span>Resources</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    openMenu === 'resources' ? 'rotate-180 text-[#FF6B1A]' : 'text-[#64748B]'
+                    openMenu === 'resources' ? 'rotate-180 text-[#0B5FFF]' : 'text-[#64748B]'
                   }`}
                 />
               </button>
@@ -280,14 +281,14 @@ export default function Navbar() {
                           <div
                             className={`w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 ${
                               item.tone === 'orange'
-                                ? 'bg-[#FFF4EC] text-[#FF6B1A]'
-                                : 'bg-[#E8F7F0] text-[#16A34A]'
+                                ? 'bg-[#EFF6FF] text-[#0B5FFF]'
+                                : 'bg-[#ECFEFF] text-[#0284C7]'
                             }`}
                           >
                             <Icon className="w-5 h-5" />
                           </div>
                           <div>
-                            <div className="text-[14.5px] font-bold text-[#1F2937] group-hover:text-[#FF6B1A] transition-colors">
+                            <div className="text-[14.5px] font-bold text-[#0F172A] group-hover:text-[#0B5FFF] transition-colors">
                               {item.title}
                             </div>
                             <div className="text-[12.5px] text-[#64748B] leading-snug">
@@ -302,7 +303,7 @@ export default function Navbar() {
               )}
             </div>
 
-            <Link href="/contact" className="hover:text-[#FF6B1A] transition-colors">
+            <Link href="/contact" className="hover:text-[#0B5FFF] transition-colors">
               Contact
             </Link>
           </nav>
@@ -317,7 +318,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Open menu"
-              className="lg:hidden w-11 h-11 rounded-[10px] border border-[#E5E7EB] bg-white flex items-center justify-center text-[#1F2937] hover:border-[#FF6B1A] hover:text-[#FF6B1A] transition-colors cursor-pointer"
+              className="lg:hidden w-11 h-11 rounded-[10px] border border-[#E5E7EB] bg-white flex items-center justify-center text-[#0F172A] hover:border-[#0B5FFF] hover:text-[#0B5FFF] transition-colors cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -347,7 +348,7 @@ export default function Navbar() {
                             <Link
                               href={lk.href}
                               onClick={() => setOpenMenu(null)}
-                              className="text-[14px] font-medium text-[#1F2937] hover:text-[#FF6B1A] transition-colors block py-0.5"
+                              className="text-[14px] font-medium text-[#0F172A] hover:text-[#0B5FFF] transition-colors block py-0.5"
                             >
                               {lk.label}
                             </Link>
@@ -360,12 +361,12 @@ export default function Navbar() {
               ))}
 
               {/* Warm Peach Highlight Column */}
-              <div className="bg-[#FFF4EC] border border-[#FFE0CC] rounded-[16px] p-5 flex flex-col justify-between">
+              <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-[16px] p-5 flex flex-col justify-between">
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-[10px] bg-white border border-[#FFE0CC] flex items-center justify-center text-[#FF6B1A]">
+                  <div className="w-10 h-10 rounded-[10px] bg-white border border-[#BFDBFE] flex items-center justify-center text-[#0B5FFF]">
                     <Rocket className="w-5 h-5" />
                   </div>
-                  <h4 className="text-[17px] font-bold text-[#1F2937] leading-snug">
+                  <h4 className="text-[17px] font-bold text-[#0F172A] leading-snug">
                     Not sure what you need?
                   </h4>
                   <p className="text-[13px] text-[#64748B] leading-relaxed">
@@ -384,7 +385,7 @@ export default function Navbar() {
                   <Link
                     href="/services"
                     onClick={() => setOpenMenu(null)}
-                    className="inline-flex items-center justify-center gap-1 w-full text-[13px] font-semibold text-[#C2410C] hover:text-[#FF6B1A] transition-colors"
+                    className="inline-flex items-center justify-center gap-1 w-full text-[13px] font-semibold text-[#1D4ED8] hover:text-[#0B5FFF] transition-colors"
                   >
                     <span>All services</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -398,25 +399,25 @@ export default function Navbar() {
         {/* Mobile Slide-Down Drawer */}
         {mobileOpen && (
           <div className="lg:hidden bg-white border-t border-[#E5E7EB] max-h-[78vh] overflow-y-auto px-5 py-5 space-y-5 shadow-lg">
-            <div className="grid grid-cols-2 gap-2 text-[14.5px] font-semibold text-[#1F2937]">
-              <Link href="/" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Home</Link>
-              <Link href="/services" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">All Services</Link>
-              <Link href="/#solutions" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Solutions</Link>
-              <Link href="/industries" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Industries</Link>
-              <Link href="/projects" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Work</Link>
-              <Link href="/about" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">About</Link>
-              <Link href="/blog" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Blog</Link>
-              <Link href="/trending-solutions" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Blueprints</Link>
-              <Link href="/products" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Products</Link>
-              <Link href="/contact" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#FF6B1A]">Contact</Link>
+            <div className="grid grid-cols-2 gap-2 text-[14.5px] font-semibold text-[#0F172A]">
+              <Link href="/" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">Home</Link>
+              <Link href="/services" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">All Services</Link>
+              <Link href="/#solutions" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">Solutions</Link>
+              <Link href="/industries" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">Industries</Link>
+              <Link href="/projects" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">Work</Link>
+              <Link href="/about" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">About</Link>
+              <Link href="/blog" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">Blog</Link>
+              <Link href="/trending-solutions" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">Blueprints</Link>
+              <Link href="/products" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">Products</Link>
+              <Link href="/contact" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 rounded-[10px] bg-[#F8FAFC] hover:text-[#0B5FFF]">Contact</Link>
             </div>
 
             <div className="pt-3 border-t border-[#E5E7EB] flex items-center justify-between text-[13px] text-[#64748B]">
-              <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="inline-flex items-center gap-1.5 font-semibold text-[#1F2937]">
-                <Phone className="w-4 h-4 text-[#FF6B1A]" />
+              <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="inline-flex items-center gap-1.5 font-semibold text-[#0F172A]">
+                <Phone className="w-4 h-4 text-[#0B5FFF]" />
                 {SITE_CONFIG.phone}
               </a>
-              <Link href="/admin" onClick={() => setMobileOpen(false)} className="font-semibold text-[#64748B] hover:text-[#FF6B1A]">
+              <Link href="/admin" onClick={() => setMobileOpen(false)} className="font-semibold text-[#64748B] hover:text-[#0B5FFF]">
                 Admin Login
               </Link>
             </div>
@@ -430,7 +431,7 @@ export default function Navbar() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="ib-btn-g !py-2.5 !px-3 !text-[14px] !rounded-[10px]"
+          className="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold py-2.5 px-3 text-[14px] rounded-[10px] shadow-[0_6px_18px_-6px_rgba(22,163,74,0.55)]"
         >
           <MessageSquare className="w-4 h-4" />
           <span>WhatsApp</span>

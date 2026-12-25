@@ -3,31 +3,31 @@
 :root {
   --wh: #FFFFFF;
   --bg: #F8FAFC;
-  --dk: #111827;
-  --dk2: #1A2230;
-  --dk-bd: #263041;
-  --nv: #1F2937;
+  --dk: #0B1120;
+  --dk2: #111A2E;
+  --dk-bd: #1E2D4A;
+  --nv: #0F172A;
   --sl: #64748B;
   --bd: #E5E7EB;
   --bd-dash: #CBD5E1;
-  --or: #FF6B1A;
-  --or-d: #E85A0C;
-  --lo: #FFF4EC;
-  --or-bd: #FFE0CC;
-  --or-tx: #C2410C;
-  --or-hv: #FFC9A8;
-  --gr: #22C55E;
-  --gr-d: #16A34A;
-  --lg: #E8F7F0;
-  --gr-bd: #C6EBD6;
-  --gr-tx: #15803D;
+  --or: #0B5FFF;
+  --or-d: #0849CC;
+  --lo: #EFF6FF;
+  --or-bd: #BFDBFE;
+  --or-tx: #1D4ED8;
+  --or-hv: #93C5FD;
+  --gr: #06B6D4;
+  --gr-d: #0284C7;
+  --lg: #ECFEFF;
+  --gr-bd: #A5F3FC;
+  --gr-tx: #0E7490;
   --r-sm: 10px;
   --r: 16px;
   --r-lg: 24px;
   --sh: 0 1px 2px rgba(31, 41, 55, 0.04), 0 4px 16px rgba(31, 41, 55, 0.04);
   --sh2: 0 2px 4px rgba(31, 41, 55, 0.05), 0 16px 40px rgba(31, 41, 55, 0.08);
-  --sh-or: 0 6px 18px -6px rgba(255, 107, 26, 0.55);
-  --sh-gr: 0 10px 26px -8px rgba(34, 197, 94, 0.65);
+  --sh-or: 0 6px 18px -6px rgba(11, 95, 255, 0.55);
+  --sh-gr: 0 10px 26px -8px rgba(6, 182, 212, 0.65);
 }
 
 @theme inline {
@@ -51,8 +51,8 @@ body {
 }
 
 ::selection {
-  background: #FFF4EC;
-  color: #C2410C;
+  background: #EFF6FF;
+  color: #1D4ED8;
 }
 
 /* Custom Clean Scrollbar */
@@ -117,7 +117,7 @@ body {
   50% { background-position: 100% 50%; }
 }
 .ib-hl {
-  background: linear-gradient(95deg, #FF6B1A 0%, #F59E0B 45%, #22C55E 100%);
+  background: linear-gradient(95deg, #0B5FFF 0%, #2563EB 45%, #06B6D4 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -127,25 +127,25 @@ body {
 
 /* Compatibility gradient helpers for existing subpages */
 .text-gradient-blue {
-  background: linear-gradient(95deg, #FF6B1A 0%, #E85A0C 55%, #16A34A 100%);
+  background: linear-gradient(95deg, #0B5FFF 0%, #0849CC 55%, #0284C7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .text-gradient-accent-light {
-  background: linear-gradient(95deg, #FF6B1A 0%, #F59E0B 50%, #16A34A 100%);
+  background: linear-gradient(95deg, #0B5FFF 0%, #2563EB 50%, #0284C7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .text-gradient-cyan-blue {
-  background: linear-gradient(95deg, #FF6B1A 0%, #F59E0B 50%, #22C55E 100%);
+  background: linear-gradient(95deg, #0B5FFF 0%, #2563EB 50%, #06B6D4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .text-gradient-dark {
-  background: linear-gradient(95deg, #1F2937 0%, #FF6B1A 100%);
+  background: linear-gradient(95deg, #0F172A 0%, #0B5FFF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -203,7 +203,7 @@ body {
 .ib-btn-p:hover {
   background: var(--or-d);
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px -8px rgba(232, 90, 12, 0.65);
+  box-shadow: 0 10px 24px -8px rgba(8, 73, 204, 0.65);
 }
 
 .ib-btn-g {
@@ -217,7 +217,7 @@ body {
   font-size: 15px;
   padding: 13px 24px;
   border-radius: var(--r-sm);
-  box-shadow: 0 6px 18px -6px rgba(34, 197, 94, 0.55);
+  box-shadow: 0 6px 18px -6px rgba(6, 182, 212, 0.55);
   transition: background 0.2s ease, transform 0.2s ease;
   cursor: pointer;
 }
@@ -264,7 +264,7 @@ body {
 }
 .ib-btn-dk:hover {
   border-color: var(--gr);
-  background: rgba(34, 197, 94, 0.1);
+  background: rgba(6, 182, 212, 0.1);
   transform: translateY(-1px);
 }
 
@@ -381,8 +381,8 @@ body {
 
 /* Pulsing green dot in Hero badge */
 @keyframes pulseDot {
-  0%, 100% { box-shadow: 0 0 0 4px #E8F7F0; }
-  50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0.14); }
+  0%, 100% { box-shadow: 0 0 0 4px #ECFEFF; }
+  50% { box-shadow: 0 0 0 7px rgba(6, 182, 212, 0.14); }
 }
 .ib-dot-pulse {
   animation: pulseDot 2.2s ease-in-out infinite;
@@ -437,7 +437,7 @@ body {
 }
 .ib-input:focus {
   border-color: var(--or);
-  box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.14);
+  box-shadow: 0 0 0 3px rgba(11, 95, 255, 0.14);
 }
 
 /* Accessibility: Reduced motion */
