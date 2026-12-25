@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Phone, Mail, Globe, Lock, MapPin, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, Globe, MapPin, CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
 
@@ -163,12 +163,6 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#0B5FFF] shrink-0 mt-0.5" />
                 <span className="text-[13px] leading-snug">{SITE_CONFIG.location}</span>
-              </li>
-              <li className="flex items-center gap-2.5 pt-1">
-                <Lock className="w-4 h-4 text-[#06B6D4] shrink-0" />
-                <Link href="/admin" className="text-[#CBD5E1] hover:text-[#06B6D4] transition-colors font-medium">
-                  Admin Login
-                </Link>
               </li>
             </ul>
           </div>

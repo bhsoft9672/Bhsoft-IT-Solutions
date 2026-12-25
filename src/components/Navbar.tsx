@@ -417,8 +417,8 @@ export default function Navbar() {
                 <Phone className="w-4 h-4 text-[#0B5FFF]" />
                 {SITE_CONFIG.phone}
               </a>
-              <Link href="/admin" onClick={() => setMobileOpen(false)} className="font-semibold text-[#64748B] hover:text-[#0B5FFF]">
-                Admin Login
+              <Link href="/contact" onClick={() => setMobileOpen(false)} className="font-semibold text-[#0B5FFF] hover:underline">
+                Get Free Quote →
               </Link>
             </div>
           </div>
